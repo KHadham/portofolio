@@ -12,6 +12,7 @@ type FilterKey =
   | 'jangan_dirumahaja';
 
 const INITIAL_VISIBLE = 12;
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? '/portofolio';
 
 const FILTERS: Array<{ key: FilterKey; label: string }> = [
   { key: 'all', label: 'All' },
@@ -28,6 +29,73 @@ function matchesFilter(trip: TripAlbumItem, filter: FilterKey): boolean {
     return trip.series.includes(filter);
   }
   return trip.category === filter;
+}
+
+function TripAlbumCard({ trip }: { trip: TripAlbumItem }) {
+  const [imgFailed, setImgFailed] = useState(false);
+  const showCover = Boolean(trip.cover) && !imgFailed;
+
+  const seriesLabel =
+    trip.series.length > 0
+      ? trip.series[0] === 'safa'
+        ? 'Safa / Savana'
+        : trip.series[0] === 'jangan_dirumahaja'
+          ? '#jangan_dirumahaja'
+          : 'Jandira'
+      : null;
+
+  return (
+    <a
+      href={trip.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group rounded-2xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/10 hover:border-white/25 overflow-hidden flex flex-col justify-between transition hover:-translate-y-0.5"
+    >
+      <div>
+        <div className="relative h-36 overflow-hidden bg-gradient-to-br from-[#162216] via-[#1b2416] to-[#2e2412]">
+          {showCover ? (
+            <img
+              src={`${BASE_PATH}/trips/${trip.cover}`}
+              alt={trip.title}
+              loading="lazy"
+              decoding="async"
+              onError={() => setImgFailed(true)}
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100"
+            />
+          ) : (
+            <div className="w-full h-full flex items-center justify-center text-xs font-mono text-amber-300/60">
+              Expedition Album
+            </div>
+          )}
+
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent" />
+
+          <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-black/65 backdrop-blur-md border border-white/15 text-[10px] font-mono accent-text">
+            {trip.category}
+          </span>
+
+          {seriesLabel ? (
+            <span className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md bg-black/65 backdrop-blur-md border border-white/10 text-[10px] font-mono text-slate-300 max-w-[45%] truncate">
+              {seriesLabel}
+            </span>
+          ) : null}
+        </div>
+
+        <div className="p-4 pb-3">
+          <h4 className="text-sm font-semibold text-white leading-snug group-hover:accent-text transition-colors line-clamp-2">
+            {trip.title}
+          </h4>
+        </div>
+      </div>
+
+      <div className="px-4 pb-4 pt-2 border-t border-white/10 flex items-center justify-between text-xs font-mono">
+        <span className="text-slate-400">{trip.itemCount} items</span>
+        <span className="accent-text group-hover:translate-x-0.5 transition-transform">
+          View Album ↗
+        </span>
+      </div>
+    </a>
+  );
 }
 
 export function ExpeditionArchiveSection() {
@@ -147,43 +215,9 @@ export function ExpeditionArchiveSection() {
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {visibleTrips.map((trip) => (
-              <a
-                key={trip.id}
-                href={trip.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group rounded-2xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/10 hover:border-white/25 p-4 flex flex-col justify-between gap-3 transition"
-              >
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="px-2 py-0.5 rounded-md accent-soft-bg border accent-border text-[10px] font-mono accent-text">
-                      {trip.category}
-                    </span>
-                    {trip.series.length > 0 ? (
-                      <span className="text-[10px] font-mono text-slate-400 truncate">
-                        {trip.series[0] === 'safa'
-                          ? 'Safa / Savana'
-                          : trip.series[0] === 'jangan_dirumahaja'
-                            ? '#jangan_dirumahaja'
-                            : 'Jandira'}
-                      </span>
-                    ) : null}
-                  </div>
-
-                  <h4 className="text-sm font-semibold text-white leading-snug group-hover:accent-text transition-colors line-clamp-2">
-                    {trip.title}
-                  </h4>
-                </div>
-
-                <div className="flex items-center justify-between pt-2 border-t border-white/10 text-xs font-mono">
-                  <span className="text-slate-400">{trip.itemCount} items</span>
-                  <span className="accent-text group-hover:translate-x-0.5 transition-transform">
-                    View Album ↗
-                  </span>
-                </div>
-              </a>
+              <TripAlbumCard key={trip.id} trip={trip} />
             ))}
           </div>
         )}
