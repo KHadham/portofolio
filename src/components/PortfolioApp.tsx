@@ -16,6 +16,7 @@ import { MetricsStrip } from './MetricsStrip';
 import { ProjectsSection } from './ProjectsSection';
 import { DossierToolkitSection } from './DossierToolkitSection';
 import { CareerSection } from './CareerSection';
+import { ExpeditionArchiveSection } from './ExpeditionArchiveSection';
 import { BottomCta } from './BottomCta';
 import { Footer } from './Footer';
 import { ProjectModal } from './ProjectModal';
@@ -215,6 +216,8 @@ export function PortfolioApp() {
           <DossierToolkitSection mode={mode} config={config} />
 
           {mode === 'swe' ? <CareerSection /> : null}
+
+          {mode === 'field' ? <ExpeditionArchiveSection /> : null}
 
           <BottomCta
             config={config}

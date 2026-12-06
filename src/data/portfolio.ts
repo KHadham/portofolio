@@ -234,10 +234,10 @@ export const MODE_CONFIG: Record<ModeKey, ModeConfig> = {
     ctaDesc:
       'Book guiding, transport, porter coordination, and inspected outdoor gear directly from one accountable operator.',
     metrics: [
-      { value: '40+', label: 'Guided Expeditions', note: 'Java, Bali & Nusa Tenggara' },
+      { value: '136+', label: 'Documented Trips', note: 'Verified Google Photos Archive' },
+      { value: '30K+', label: 'Field Photos & Clips', note: '2016 – 2025 Expedition Log' },
       { value: '100%', label: 'Safe Return Record', note: 'Strict Weather Protocols' },
       { value: '60+ Units', label: 'Maintained Rental Gear', note: 'Tents, Carriers, Stoves' },
-      { value: 'End-to-End', label: 'Guide + Driver + Porter', note: 'Zero Coordination Gaps' },
     ],
     toolkit: [
       {
