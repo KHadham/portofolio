@@ -1,0 +1,241 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
+}
+
+:root {
+  --accent-primary: #38bdf8;
+  --accent-secondary: #818cf8;
+  --accent-soft: rgba(56, 189, 248, 0.14);
+  --accent-border: rgba(56, 189, 248, 0.35);
+  --bg-main: #090d16;
+  --bg-surface: #111827;
+  --bg-surface-hover: #1a2438;
+}
+
+/* Mode: Frontend SWE (Technical Deep Indigo & Cyan) */
+body[data-mode="swe"] {
+  --accent-primary: #38bdf8;
+  --accent-secondary: #818cf8;
+  --accent-soft: rgba(56, 189, 248, 0.14);
+  --accent-border: rgba(56, 189, 248, 0.35);
+  --bg-main: #090d16;
+  --bg-surface: #111827;
+  --bg-surface-hover: #1a2438;
+}
+
+/* Mode: Field & Expedition Ops (Forest & Trail Amber) */
+body[data-mode="field"] {
+  --accent-primary: #f59e0b;
+  --accent-secondary: #84cc16;
+  --accent-soft: rgba(245, 158, 11, 0.14);
+  --accent-border: rgba(245, 158, 11, 0.35);
+  --bg-main: #0e120e;
+  --bg-surface: #161c16;
+  --bg-surface-hover: #1f281f;
+}
+
+/* Mode: Media Production (Obsidian Cinema & Warm Coral) */
+body[data-mode="media"] {
+  --accent-primary: #fb7185;
+  --accent-secondary: #fbbf24;
+  --accent-soft: rgba(251, 113, 133, 0.14);
+  --accent-border: rgba(251, 113, 133, 0.35);
+  --bg-main: #0f0c0e;
+  --bg-surface: #191418;
+  --bg-surface-hover: #241d22;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: #f1f5f9;
+  transition: background-color 0.45s ease;
+}
+
+.surface-card {
+  background-color: var(--bg-surface);
+  transition: background-color 0.35s ease, border-color 0.35s ease, transform 0.25s ease;
+}
+
+.surface-card:hover {
+  background-color: var(--bg-surface-hover);
+}
+
+.accent-text {
+  color: var(--accent-primary);
+  transition: color 0.35s ease;
+}
+
+.accent-bg {
+  background-color: var(--accent-primary);
+  transition: background-color 0.35s ease;
+}
+
+.accent-soft-bg {
+  background-color: var(--accent-soft);
+  transition: background-color 0.35s ease;
+}
+
+.accent-border {
+  border-color: var(--accent-border);
+  transition: border-color 0.35s ease;
+}
+
+/* Subtle Ambient Background Patterns per Mode */
+.mode-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.35;
+  transition: opacity 0.4s ease;
+}
+
+body[data-mode="swe"] .mode-backdrop {
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+body[data-mode="field"] .mode-backdrop {
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(245, 158, 11, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 80% 70%, rgba(132, 204, 22, 0.10) 0%, transparent 45%);
+}
+
+body[data-mode="media"] .mode-backdrop {
+  background-image:
+    radial-gradient(circle at 75% 15%, rgba(251, 113, 133, 0.15) 0%, transparent 45%),
+    radial-gradient(circle at 15% 85%, rgba(251, 191, 36, 0.08) 0%, transparent 40%);
+}
+
+/* Undraggable Before-After Slider Transition Component (Profile Morph) */
+.undraggable-ba-viewport {
+  --split: 0%;
+  position: relative;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+  pointer-events: none;
+}
+
+.undraggable-ba-top {
+  clip-path: inset(0 calc(100% - var(--split)) 0 0);
+  will-change: clip-path;
+}
+
+.undraggable-ba-divider {
+  left: var(--split);
+  opacity: 0;
+  will-change: left, opacity;
+  transition: opacity 0.25s ease;
+}
+
+.undraggable-ba-viewport.is-animating .undraggable-ba-top {
+  transition: clip-path 0.85s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.undraggable-ba-viewport.is-animating .undraggable-ba-divider {
+  transition: left 0.85s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.2s ease;
+}
+
+/* Smooth Fade Transition for Dynamic Content */
+.fade-swap {
+  animation: fadeSlideUp 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Native <dialog> scroll containment & backdrop */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Popover polyfill & Top-Layer toast styling */
+@supports not selector(:popover-open) {
+  [popover]:not(.\:popover-open) {
+    display: none;
+  }
+}
+
+[popover]:is(:popover-open, .\:popover-open) {
+  display: block;
+}
+
+.toast-popover {
+  position: fixed;
+  inset: auto 1.25rem 1.25rem auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.28s ease, transform 0.28s ease, display 0.28s ease, overlay 0.28s ease;
+  transition-behavior: allow-discrete;
+}
+
+.toast-popover:is(:popover-open, .\:popover-open) {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@starting-style {
+  .toast-popover:is(:popover-open, .\:popover-open) {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .surface-card,
+  .accent-text,
+  .accent-bg,
+  .accent-soft-bg,
+  .accent-border,
+  .mode-backdrop,
+  .undraggable-ba-viewport.is-animating .undraggable-ba-top,
+  .undraggable-ba-viewport.is-animating .undraggable-ba-divider,
+  .toast-popover {
+    transition: none;
+  }
+
+  .fade-swap {
+    animation: none;
+  }
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b0f14;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #283344;
+  border-radius: 9999px;
+}
