@@ -73,12 +73,6 @@ function TripAlbumCard({ trip }: { trip: TripAlbumItem }) {
           <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-black/65 backdrop-blur-md border border-white/15 text-[10px] font-mono accent-text">
             {trip.category}
           </span>
-
-          {seriesLabel ? (
-            <span className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md bg-black/65 backdrop-blur-md border border-white/10 text-[10px] font-mono text-slate-300 max-w-[45%] truncate">
-              {seriesLabel}
-            </span>
-          ) : null}
         </div>
 
         <div className="p-4 pb-3">

@@ -17,6 +17,7 @@ import { ProjectsSection } from './ProjectsSection';
 import { DossierToolkitSection } from './DossierToolkitSection';
 import { CareerSection } from './CareerSection';
 import { ExpeditionArchiveSection } from './ExpeditionArchiveSection';
+import { MediaProjectsSection } from './MediaProjectsSection';
 import { BottomCta } from './BottomCta';
 import { Footer } from './Footer';
 import { ProjectModal } from './ProjectModal';
@@ -208,6 +209,8 @@ export function PortfolioApp() {
 
           {mode === 'field' ? (
             <ExpeditionArchiveSection />
+          ) : mode === 'media' ? (
+            <MediaProjectsSection />
           ) : (
             <ProjectsSection
               mode={mode}
