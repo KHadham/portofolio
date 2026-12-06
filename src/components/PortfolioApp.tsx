@@ -206,18 +206,20 @@ export function PortfolioApp() {
 
           <MetricsStrip mode={mode} metrics={config.metrics} />
 
-          <ProjectsSection
-            mode={mode}
-            config={config}
-            projects={filteredProjects}
-            onOpenProject={setActiveProject}
-          />
+          {mode === 'field' ? (
+            <ExpeditionArchiveSection />
+          ) : (
+            <ProjectsSection
+              mode={mode}
+              config={config}
+              projects={filteredProjects}
+              onOpenProject={setActiveProject}
+            />
+          )}
 
           <DossierToolkitSection mode={mode} config={config} />
 
           {mode === 'swe' ? <CareerSection /> : null}
-
-          {mode === 'field' ? <ExpeditionArchiveSection /> : null}
 
           <BottomCta
             config={config}

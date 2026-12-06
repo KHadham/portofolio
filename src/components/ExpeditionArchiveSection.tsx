@@ -149,7 +149,7 @@ export function ExpeditionArchiveSection() {
   };
 
   return (
-    <section id="field-expedition-archive" className="space-y-6">
+    <section id="work" className="space-y-6">
       <div className="surface-card rounded-3xl border border-white/10 p-6 sm:p-7 space-y-6">
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -157,7 +157,9 @@ export function ExpeditionArchiveSection() {
             <div className="text-xs font-mono uppercase tracking-wider accent-text">
               Verified Google Photos Archive
             </div>
-            <h3 className="text-2xl font-bold text-white tracking-tight">Field Expedition Log</h3>
+            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+              Field Expedition Log
+            </h2>
             <p className="text-xs sm:text-sm text-slate-400">
               {TRIPS_STATS.totalTrips} shared trip albums · {formattedMediaCount} photos &amp; clips
               documented (2016 – 2025).
