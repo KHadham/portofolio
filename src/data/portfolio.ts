@@ -73,6 +73,14 @@ export interface AdditionalAppItem {
 }
 
 export const CONTACT_EMAIL = 'kh.adham01@gmail.com';
+export const WHATSAPP_NUMBER = '6289643849077';
+export const WHATSAPP_PREFILL: Record<ModeKey, string> = {
+  swe: "Hi Khadam, I'd like to discuss a Senior React Native / Fullstack engineering role or project.",
+  field:
+    "Hi Khadam, I'd like to inquire about a private mountain trip, overland journey, or outdoor gear rental.",
+  media:
+    "Hi Khadam, I'd like to inquire about outdoor photography, drone coverage, or video editing.",
+};
 
 export const MODE_ORDER: Record<ModeKey, number> = {
   swe: 0,

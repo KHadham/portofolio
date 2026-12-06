@@ -31,7 +31,7 @@ export default function RootLayout({
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} scroll-smooth`}>
       <body
         data-mode="swe"
-        className="font-sans antialiased selection:bg-sky-500/30 selection:text-white overflow-x-hidden"
+        className="font-sans antialiased selection:bg-sky-500/30 selection:text-white overflow-x-clip"
       >
         {children}
       </body>

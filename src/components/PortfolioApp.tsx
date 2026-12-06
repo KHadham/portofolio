@@ -220,15 +220,11 @@ export function PortfolioApp() {
           <DossierToolkitSection mode={mode} config={config} />
 
           {mode === 'swe' ? <CareerSection /> : null}
-
-          <BottomCta
-            config={config}
-            onOpenContact={handleOpenContact}
-            onCopyEmail={handleCopyEmail}
-          />
         </main>
 
         <Footer onSelectMode={(next) => applyMode(next, true)} />
+
+        <BottomCta mode={mode} config={config} onCopyEmail={handleCopyEmail} />
       </div>
 
       <ProjectModal
