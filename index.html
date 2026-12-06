@@ -1,0 +1,1987 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khadam Ikhwanus S | Senior React Native &amp; Fullstack Developer · Field &amp; Media Specialist</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    borderRadius: {
+                        '2xl': '1rem',
+                        '3xl': '1.5rem',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Minimal Dynamic Theme Variables & Subtle Mode Textures -->
+    <style>
+        :root {
+            --accent-primary: #38bdf8;
+            --accent-secondary: #818cf8;
+            --accent-soft: rgba(56, 189, 248, 0.14);
+            --accent-border: rgba(56, 189, 248, 0.35);
+            --bg-main: #090d16;
+            --bg-surface: #111827;
+            --bg-surface-hover: #1a2438;
+        }
+
+        /* Mode: Frontend SWE (Technical Deep Indigo & Cyan) */
+        body[data-mode="swe"] {
+            --accent-primary: #38bdf8;
+            --accent-secondary: #818cf8;
+            --accent-soft: rgba(56, 189, 248, 0.14);
+            --accent-border: rgba(56, 189, 248, 0.35);
+            --bg-main: #090d16;
+            --bg-surface: #111827;
+            --bg-surface-hover: #1a2438;
+        }
+
+        /* Mode: Field & Expedition Ops (Forest & Trail Amber) */
+        body[data-mode="field"] {
+            --accent-primary: #f59e0b;
+            --accent-secondary: #84cc16;
+            --accent-soft: rgba(245, 158, 11, 0.14);
+            --accent-border: rgba(245, 158, 11, 0.35);
+            --bg-main: #0e120e;
+            --bg-surface: #161c16;
+            --bg-surface-hover: #1f281f;
+        }
+
+        /* Mode: Media Production (Obsidian Cinema & Warm Coral) */
+        body[data-mode="media"] {
+            --accent-primary: #fb7185;
+            --accent-secondary: #fbbf24;
+            --accent-soft: rgba(251, 113, 133, 0.14);
+            --accent-border: rgba(251, 113, 133, 0.35);
+            --bg-main: #0f0c0e;
+            --bg-surface: #191418;
+            --bg-surface-hover: #241d22;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: #f1f5f9;
+            transition: background-color 0.45s ease;
+        }
+
+        .surface-card {
+            background-color: var(--bg-surface);
+            transition: background-color 0.35s ease, border-color 0.35s ease, transform 0.25s ease;
+        }
+
+        .surface-card:hover {
+            background-color: var(--bg-surface-hover);
+        }
+
+        .accent-text {
+            color: var(--accent-primary);
+            transition: color 0.35s ease;
+        }
+
+        .accent-bg {
+            background-color: var(--accent-primary);
+            transition: background-color 0.35s ease;
+        }
+
+        .accent-soft-bg {
+            background-color: var(--accent-soft);
+            transition: background-color 0.35s ease;
+        }
+
+        .accent-border {
+            border-color: var(--accent-border);
+            transition: border-color 0.35s ease;
+        }
+
+        /* Subtle Ambient Background Patterns per Mode */
+        .mode-backdrop {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.35;
+            transition: opacity 0.4s ease;
+        }
+
+        body[data-mode="swe"] .mode-backdrop {
+            background-image:
+                linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        body[data-mode="field"] .mode-backdrop {
+            background-image: radial-gradient(circle at 20% 20%, rgba(245, 158, 11, 0.14) 0%, transparent 45%),
+                              radial-gradient(circle at 80% 70%, rgba(132, 204, 22, 0.10) 0%, transparent 45%);
+        }
+
+        body[data-mode="media"] .mode-backdrop {
+            background-image: radial-gradient(circle at 75% 15%, rgba(251, 113, 133, 0.15) 0%, transparent 45%),
+                              radial-gradient(circle at 15% 85%, rgba(251, 191, 36, 0.08) 0%, transparent 40%);
+        }
+
+        /* Undraggable Before-After Slider Transition Component (Profile Morph) */
+        .undraggable-ba-viewport {
+            --split: 0%;
+            position: relative;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: pan-y;
+            pointer-events: none;
+        }
+
+        .undraggable-ba-top {
+            clip-path: inset(0 calc(100% - var(--split)) 0 0);
+            will-change: clip-path;
+        }
+
+        .undraggable-ba-divider {
+            left: var(--split);
+            opacity: 0;
+            will-change: left, opacity;
+            transition: opacity 0.25s ease;
+        }
+
+        .undraggable-ba-viewport.is-animating .undraggable-ba-top {
+            transition: clip-path 0.85s cubic-bezier(0.65, 0, 0.35, 1);
+        }
+
+        .undraggable-ba-viewport.is-animating .undraggable-ba-divider {
+            transition: left 0.85s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.2s ease;
+        }
+
+        /* Smooth Fade Transition for Dynamic Content */
+        .fade-swap {
+            animation: fadeSlideUp 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b0f14;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #283344;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body data-mode="swe" class="antialiased selection:bg-sky-500/30 selection:text-white overflow-x-hidden">
+
+    <!-- Ambient Mode Backdrop -->
+    <div class="mode-backdrop" aria-hidden="true"></div>
+
+    <!-- Main Page Wrapper -->
+    <div class="relative z-10 min-h-screen flex flex-col">
+
+        <!-- STICKY TOP NAVIGATION & SHAPE SWITCHER -->
+        <header class="sticky top-0 z-40 backdrop-blur-xl bg-black/50 border-b border-white/10">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+
+                    <!-- Identity Brand -->
+                    <div class="flex items-center justify-between">
+                        <a href="#top" class="flex items-center gap-3 group">
+                            <div class="w-10 h-10 rounded-xl accent-soft-bg border accent-border flex items-center justify-center font-mono font-bold text-sm accent-text group-hover:scale-105 transition-transform">
+                                KI
+                            </div>
+                            <div>
+                                <div class="font-bold text-base tracking-tight text-white leading-tight">
+                                    Khadam Ikhwanus S
+                                </div>
+                                <div id="nav-subtitle" class="text-xs text-slate-400 font-mono">
+                                    Senior React Native &amp; Fullstack Dev · ID
+                                </div>
+                            </div>
+                        </a>
+
+                        <!-- Mobile Contact Trigger -->
+                        <button type="button" onclick="openContactModal()" class="md:hidden px-3 py-2 rounded-xl text-xs font-semibold text-slate-950 accent-bg hover:opacity-90 transition cursor-pointer">
+                            Connect
+                        </button>
+                    </div>
+
+                    <!-- Interactive Shape Mode Switcher (3 Pillars) -->
+                    <nav aria-label="Skill Shape Switcher" class="w-full md:w-auto">
+                        <div class="grid grid-cols-3 gap-1 p-1 rounded-2xl bg-white/5 border border-white/10">
+                            <button
+                                type="button"
+                                data-switch="swe"
+                                onclick="setMode('swe')"
+                                class="mode-btn px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                            >
+                                <span class="w-2 h-2 rounded-full bg-sky-400 hidden sm:inline-block"></span>
+                                <span>SWE</span>
+                            </button>
+                            <button
+                                type="button"
+                                data-switch="field"
+                                onclick="setMode('field')"
+                                class="mode-btn px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                            >
+                                <span class="w-2 h-2 rounded-full bg-amber-400 hidden sm:inline-block"></span>
+                                <span>Field Ops</span>
+                            </button>
+                            <button
+                                type="button"
+                                data-switch="media"
+                                onclick="setMode('media')"
+                                class="mode-btn px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                            >
+                                <span class="w-2 h-2 rounded-full bg-rose-400 hidden sm:inline-block"></span>
+                                <span>Media</span>
+                            </button>
+                        </div>
+                    </nav>
+
+                    <!-- Desktop Quick Action -->
+                    <div class="hidden md:flex items-center gap-2.5">
+                        <a href="https://github.com/KHadham" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl text-xs font-mono text-slate-300 bg-white/5 hover:bg-white/10 border border-white/10 transition">
+                            GitHub
+                        </a>
+                        <button type="button" onclick="copyEmail()" class="px-3.5 py-2 rounded-xl text-xs font-mono text-slate-300 bg-white/5 hover:bg-white/10 border border-white/10 transition cursor-pointer">
+                            Copy Email
+                        </button>
+                        <button type="button" onclick="openContactModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-950 accent-bg hover:opacity-90 transition cursor-pointer">
+                            Inquire / Book
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN CONTENT -->
+        <main id="top" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-16">
+
+            <!-- HERO & UNDRAGGABLE PROFILE MORPH ILLUSTRATION SECTION -->
+            <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+                <!-- Dynamic Persona Copy -->
+                <div class="lg:col-span-6 space-y-6">
+                    <!-- Active Mode Pill -->
+                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full accent-soft-bg border accent-border">
+                        <span class="w-2 h-2 rounded-full accent-bg animate-pulse"></span>
+                        <span id="hero-badge" class="text-xs font-mono font-medium accent-text tracking-wide uppercase">
+                            Active Shape: Senior React Native &amp; Fullstack SWE
+                        </span>
+                    </div>
+
+                    <h1 id="hero-title" class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.12]">
+                        Senior React Native &amp; Fullstack Developer building offline-first, GIS, and real-time systems.
+                    </h1>
+
+                    <p id="hero-desc" class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+                        Over 5 years delivering complex mobile and web solutions across enterprise, government, agritech, and e-commerce—plus hands-on product ownership as Technical Co-Founder of Safa Outdoors.
+                    </p>
+
+                    <!-- CTA Row -->
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <a href="#work" id="hero-primary-cta" class="px-5 py-3 rounded-2xl text-sm font-semibold text-slate-950 accent-bg hover:opacity-90 transition inline-flex items-center gap-2 shadow-lg">
+                            Inspect Shipped Systems
+                        </a>
+                        <button type="button" onclick="openContactModal()" id="hero-secondary-cta" class="px-5 py-3 rounded-2xl text-sm font-semibold text-white bg-white/5 hover:bg-white/10 border border-white/15 transition cursor-pointer">
+                            Discuss Role / Contract
+                        </button>
+                    </div>
+
+                    <!-- Availability & Direct Share Hint -->
+                    <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-xs text-slate-400 font-mono">
+                        <span class="inline-flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                            Mon–Fri: Senior React Native &amp; Fullstack SWE
+                        </span>
+                        <span class="inline-flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                            Weekends &amp; Holidays: Field &amp; Media Ops
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Undraggable Slider Profile Illustration & Shape Switcher Card -->
+                <div class="lg:col-span-6">
+                    <div class="surface-card rounded-3xl border border-white/10 p-4 sm:p-5 space-y-4 shadow-2xl">
+
+                        <!-- Card Top Meta Bar -->
+                        <div class="flex items-center justify-between gap-2 px-1">
+                            <div>
+                                <div class="text-[11px] font-mono uppercase tracking-wider text-slate-400">
+                                    Profile Illustration · Auto-Wipe
+                                </div>
+                                <div id="shape-label" class="text-sm font-bold text-white mt-0.5">
+                                    Vertical Spike #1 · Tech
+                                </div>
+                            </div>
+                            <button
+                                type="button"
+                                onclick="replayLastMorph()"
+                                title="Replay slider wipe transition"
+                                class="inline-flex items-center gap-1.5 text-[11px] font-mono px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white transition cursor-pointer"
+                            >
+                                <svg class="w-3.5 h-3.5 accent-text" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                                <span>Replay Wipe</span>
+                            </button>
+                        </div>
+
+                        <!-- Undraggable Before-After Slider Profile Stage -->
+                        <div
+                            id="undraggable-profile-slider"
+                            class="undraggable-ba-viewport w-full h-[270px] sm:h-[320px] lg:h-[340px] rounded-2xl overflow-hidden border border-white/15 bg-slate-950"
+                            aria-label="Undraggable profile illustration transition between skill shapes"
+                        >
+                            <!-- Base Layer (Revealed Illustration) -->
+                            <div id="slider-base-layer" class="absolute inset-0 w-full h-full"></div>
+
+                            <!-- Top Clipped Layer (Wipes away or wipes in on tab press) -->
+                            <div id="slider-top-layer" class="undraggable-ba-top absolute inset-0 w-full h-full"></div>
+
+                            <!-- Active / Transitioning Status Badge -->
+                            <div class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-lg bg-black/70 backdrop-blur-md border border-white/15 text-[10px] sm:text-xs font-mono text-slate-200 flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full accent-bg"></span>
+                                <span id="slider-status-pill">Profile · Frontend SWE</span>
+                            </div>
+
+                            <!-- Locked Undraggable Badge -->
+                            <div class="absolute top-3 right-3 z-10 px-2 py-1 rounded-lg bg-black/60 backdrop-blur-md border border-white/10 text-[10px] font-mono text-slate-400 flex items-center gap-1">
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                                <span>Tab-Driven</span>
+                            </div>
+
+                            <!-- Sweeping Undraggable Divider Line -->
+                            <div id="slider-divider" class="undraggable-ba-divider absolute top-0 bottom-0 z-20 -translate-x-1/2 flex flex-col items-center justify-center">
+                                <div class="w-[2px] flex-1 bg-white/90 shadow-[0_0_16px_rgba(255,255,255,0.85)]"></div>
+                                <div class="my-1 px-2 py-1.5 rounded-full bg-slate-950/95 border border-white/40 shadow-2xl flex items-center justify-center">
+                                    <svg class="w-3.5 h-3.5 accent-text" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/>
+                                    </svg>
+                                </div>
+                                <div class="w-[2px] flex-1 bg-white/90 shadow-[0_0_16px_rgba(255,255,255,0.85)]"></div>
+                            </div>
+                        </div>
+
+                        <!-- 3 Clickable Shape Selector Spikes (Trigger the Wipe Directly) -->
+                        <div class="grid grid-cols-3 gap-2">
+                            <button
+                                type="button"
+                                id="spike-swe"
+                                onclick="setMode('swe')"
+                                class="spike-card group text-left rounded-2xl p-2.5 sm:p-3 border transition-all flex flex-col justify-between cursor-pointer"
+                            >
+                                <div class="flex items-center gap-1.5">
+                                    <span class="inline-block w-2 h-2 rounded-full bg-sky-400 shrink-0"></span>
+                                    <span class="font-bold text-xs sm:text-sm text-white leading-tight truncate">SWE</span>
+                                </div>
+                                <div class="text-[11px] text-slate-400 mt-1 leading-snug">Laptop &amp; Code</div>
+                            </button>
+
+                            <button
+                                type="button"
+                                id="spike-field"
+                                onclick="setMode('field')"
+                                class="spike-card group text-left rounded-2xl p-2.5 sm:p-3 border transition-all flex flex-col justify-between cursor-pointer"
+                            >
+                                <div class="flex items-center gap-1.5">
+                                    <span class="inline-block w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
+                                    <span class="font-bold text-xs sm:text-sm text-white leading-tight truncate">Field Ops</span>
+                                </div>
+                                <div class="text-[11px] text-slate-400 mt-1 leading-snug">Jungle Hat &amp; Carrier</div>
+                            </button>
+
+                            <button
+                                type="button"
+                                id="spike-media"
+                                onclick="setMode('media')"
+                                class="spike-card group text-left rounded-2xl p-2.5 sm:p-3 border transition-all flex flex-col justify-between cursor-pointer"
+                            >
+                                <div class="flex items-center gap-1.5">
+                                    <span class="inline-block w-2 h-2 rounded-full bg-rose-400 shrink-0"></span>
+                                    <span class="font-bold text-xs sm:text-sm text-white leading-tight truncate">Media</span>
+                                </div>
+                                <div class="text-[11px] text-slate-400 mt-1 leading-snug">Camera &amp; Drone</div>
+                            </button>
+                        </div>
+
+                        <!-- Illustration Caption -->
+                        <div class="flex items-center justify-between pt-1 border-t border-white/10 text-[11px] sm:text-xs text-slate-400">
+                            <span id="profile-art-caption">Weekday mode: shipping clean interfaces &amp; operational web apps.</span>
+                            <span class="font-mono accent-text shrink-0 ml-2 hidden sm:inline">Tap tabs to morph</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- METRICS STRIP (Dynamic per Mode) -->
+            <section aria-label="Key Proof Metrics">
+                <div id="metrics-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
+            </section>
+
+            <!-- SELECTED CASE STUDIES / PROOF OF WORK -->
+            <section id="work" class="space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                    <div class="space-y-1.5">
+                        <div id="work-eyebrow" class="text-xs font-mono uppercase tracking-wider accent-text">
+                            Engineering Case Studies
+                        </div>
+                        <h2 id="work-heading" class="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                            Production Web Applications &amp; Systems
+                        </h2>
+                        <p id="work-sub" class="text-sm text-slate-400 max-w-2xl">
+                            Focused on reliability, real-world usability, and measurable operational impact rather than toy demos.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Dynamic Project Cards Grid -->
+                <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </section>
+
+            <!-- OPERATING DOSSIER & TOOLKIT SECTION -->
+            <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Static Operating Dossier -->
+                <div class="lg:col-span-5 surface-card rounded-3xl border border-white/10 p-6 sm:p-7 space-y-5 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <span id="dossier-tag" class="inline-block px-3 py-1 rounded-lg accent-soft-bg border accent-border text-[11px] font-mono accent-text uppercase tracking-wider">
+                            Static Recruiter Dossier
+                        </span>
+                        <h3 id="dossier-title" class="text-xl sm:text-2xl font-bold text-white leading-snug">
+                            Why I Don't Spam Code Screenshots
+                        </h3>
+                        <p id="dossier-body" class="text-sm text-slate-300 leading-relaxed"></p>
+                    </div>
+
+                    <div id="dossier-bullets" class="space-y-3 pt-4 border-t border-white/10"></div>
+                </div>
+
+                <!-- Dynamic Stack / Gear / Production Kit -->
+                <div class="lg:col-span-7 surface-card rounded-3xl border border-white/10 p-6 sm:p-7 space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <h3 id="toolkit-title" class="text-xl font-bold text-white">Frontend Engineering Stack</h3>
+                            <p id="toolkit-sub" class="text-xs sm:text-sm text-slate-400 mt-0.5">
+                                Battle-tested technologies used in daily production.
+                            </p>
+                        </div>
+                        <span id="toolkit-badge" class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-slate-300">
+                            Mon–Fri Core
+                        </span>
+                    </div>
+
+                    <div id="toolkit-groups" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+                </div>
+            </section>
+
+            <!-- SWE CAREER EXPERIENCE, EDUCATION & SHIPPED ARCHIVE (Visible in SWE Mode) -->
+            <section id="swe-career-section" class="space-y-6">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+                    <!-- Professional Experience Timeline -->
+                    <div class="lg:col-span-7 surface-card rounded-3xl border border-white/10 p-6 sm:p-7 space-y-5">
+                        <div class="flex items-center justify-between gap-2">
+                            <div>
+                                <div class="text-xs font-mono uppercase tracking-wider accent-text">Career Track Record</div>
+                                <h3 class="text-xl font-bold text-white mt-0.5">Professional Experience</h3>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-slate-300">
+                                2018 – Present
+                            </span>
+                        </div>
+
+                        <div class="space-y-5 border-l border-white/10 pl-5 ml-1.5">
+                            <!-- Role 1 -->
+                            <div class="relative space-y-1.5">
+                                <span class="absolute -left-[25px] top-1.5 w-2.5 h-2.5 rounded-full bg-sky-400 ring-4 ring-slate-900"></span>
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <h4 class="text-base font-bold text-white">Senior Fullstack Developer</h4>
+                                    <span class="text-xs font-mono text-sky-300">Apr 2023 – Mar 2025</span>
+                                </div>
+                                <div class="text-xs font-mono text-slate-400">MitraTech Indonesia · Full-Time</div>
+                                <p class="text-sm text-slate-300 leading-relaxed">
+                                    Architected and led critical mobile solutions for government and enterprise partners—centering on offline-first architectures and real-time GIS mapping for systems such as Sipilu, ISPN, SIMPADAM PRO, and Simpus.
+                                </p>
+                            </div>
+
+                            <!-- Role 2 -->
+                            <div class="relative space-y-1.5">
+                                <span class="absolute -left-[25px] top-1.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-4 ring-slate-900"></span>
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <h4 class="text-base font-bold text-white">Technical Co-Founder</h4>
+                                    <span class="text-xs font-mono text-emerald-300">2021 – 2025</span>
+                                </div>
+                                <div class="text-xs font-mono text-slate-400">Safa Outdoors · Concurrent Venture</div>
+                                <p class="text-sm text-slate-300 leading-relaxed">
+                                    Founded and engineered Safa Outdoors' core digital stack: SewaCamp (QR/barcode gear rental &amp; inventory via React Native + Firebase) and Jandira (multi-destination trip booking with payment &amp; WhatsApp gateways).
+                                </p>
+                            </div>
+
+                            <!-- Role 3 -->
+                            <div class="relative space-y-1.5">
+                                <span class="absolute -left-[25px] top-1.5 w-2.5 h-2.5 rounded-full bg-indigo-400 ring-4 ring-slate-900"></span>
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <h4 class="text-base font-bold text-white">Mobile Developer</h4>
+                                    <span class="text-xs font-mono text-indigo-300">Nov 2019 – Feb 2023</span>
+                                </div>
+                                <div class="text-xs font-mono text-slate-400">Telkom Indonesia · Full-Time</div>
+                                <p class="text-sm text-slate-300 leading-relaxed">
+                                    Shipped and iterated on 5+ production apps across e-commerce, AgriTech, POS, and consumer telco (Agree Mart, Agree Field Assistant, Sooltan Cashier, MyIndiHome, Haioo, Bonum, Palapa ONE). Automated mobile releases using Fastlane &amp; GitHub Actions.
+                                </p>
+                            </div>
+
+                            <!-- Role 4 -->
+                            <div class="relative space-y-1.5">
+                                <span class="absolute -left-[25px] top-1.5 w-2.5 h-2.5 rounded-full bg-slate-500 ring-4 ring-slate-900"></span>
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <h4 class="text-base font-bold text-white">Junior PHP Developer</h4>
+                                    <span class="text-xs font-mono text-slate-400">May 2018 – Mar 2019</span>
+                                </div>
+                                <div class="text-xs font-mono text-slate-400">Lefgrin Tekno Kreatif</div>
+                                <p class="text-sm text-slate-300 leading-relaxed">
+                                    Built server-side PHP / LAMP applications including BKPM's public service queue system with text-to-voice announcements, Smart Tani farmer loan workflows, and Grand Mall Batam's interactive tenant directory.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Education & Additional Shipped Apps Directory -->
+                    <div class="lg:col-span-5 flex flex-col gap-6">
+                        <!-- Education Card -->
+                        <div class="surface-card rounded-3xl border border-white/10 p-6 space-y-4">
+                            <div>
+                                <div class="text-xs font-mono uppercase tracking-wider accent-text">Academic &amp; Training</div>
+                                <h3 class="text-lg font-bold text-white mt-0.5">Education</h3>
+                            </div>
+                            <div class="space-y-3.5">
+                                <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-4">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <div class="font-semibold text-sm text-white">B.Sc Computer Science</div>
+                                        <span class="text-[11px] font-mono text-sky-300">2021 – 2025</span>
+                                    </div>
+                                    <div class="text-xs text-slate-400 mt-1">Universitas Indraprasta PGRI</div>
+                                </div>
+                                <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-4">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <div class="font-semibold text-sm text-white">Digital Programming Bootcamp</div>
+                                        <span class="text-[11px] font-mono text-slate-400">2019</span>
+                                    </div>
+                                    <div class="text-xs text-slate-400 mt-1">Arkademy</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Extended Project Archive (20+ Apps Delivered) -->
+                        <div class="surface-card rounded-3xl border border-white/10 p-6 space-y-4 flex-1">
+                            <div>
+                                <div class="text-xs font-mono uppercase tracking-wider accent-text">Extended Delivery Log</div>
+                                <h3 class="text-lg font-bold text-white mt-0.5">Additional Production Systems</h3>
+                                <p class="text-xs text-slate-400 mt-1">Other shipped enterprise, civic, and freelance apps from my CV:</p>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2.5 py-1.5 rounded-xl bg-white/[0.04] border border-white/10 text-xs text-slate-200"><strong class="text-sky-300 font-mono">Simpus</strong> · IoT Device Monitor</span>
+                                <span class="px-2.5 py-1.5 rounded-xl bg-white/[0.04] border border-white/10 text-xs text-slate-200"><strong class="text-sky-300 font-mono">MGRM Mobile</strong> · HR &amp; Payslip</span>
+                                <span class="px-2.5 py-1.5 rounded-xl bg-white/[0.04] border border-white/10 text-xs text-slate-200"><strong class="text-sky-300 font-mono">Andomus</strong> · Field Canvassing</span>
+                                <span class="px-2.5 py-1.5 rounded-xl bg-white/[0.04] border border-white/10 text-xs text-slate-200"><strong class="text-sky-300 font-mono">Allo.GG</strong> · Kanban &amp; Team Chat</span>
+                                <span class="px-2.5 py-1.5 rounded-xl bg-white/[0.04] border border-white/10 text-xs text-slate-200"><strong class="text-sky-300 font-mono">Haioo</strong> · Social Travel Feed</span>
+                                <span class="px-2.5 py-1.5 rounded-xl bg-white/[0.04] border border-white/10 text-xs text-slate-200"><strong class="text-sky-300 font-mono">Palapa ONE</strong> · QR Event Ticketing</span>
+                                <span class="px-2.5 py-1.5 rounded-xl bg-white/[0.04] border border-white/10 text-xs text-slate-200"><strong class="text-sky-300 font-mono">Bonum</strong> · POS &amp; Sales Reports</span>
+                                <span class="px-2.5 py-1.5 rounded-xl bg-white/[0.04] border border-white/10 text-xs text-slate-200"><strong class="text-sky-300 font-mono">Smart Tani</strong> · Farmer E-Sign Loans</span>
+                                <span class="px-2.5 py-1.5 rounded-xl bg-white/[0.04] border border-white/10 text-xs text-slate-200"><strong class="text-sky-300 font-mono">BKPM</strong> · Voice Queue System</span>
+                                <span class="px-2.5 py-1.5 rounded-xl bg-white/[0.04] border border-white/10 text-xs text-slate-200"><strong class="text-sky-300 font-mono">Grand Mall Batam</strong> · Map Directory</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BOTTOM DIRECT CALL-TO-ACTION -->
+            <section class="surface-card rounded-3xl border accent-border p-7 sm:p-10 text-center space-y-5 relative overflow-hidden">
+                <div class="text-xs font-mono uppercase tracking-widest accent-text" id="cta-eyebrow">
+                    Mobile &amp; Fullstack Engineering
+                </div>
+                <h2 id="cta-title" class="text-2xl sm:text-3xl font-extrabold text-white max-w-2xl mx-auto leading-tight">
+                    Need a Senior React Native &amp; Fullstack Engineer who ships resilient products?
+                </h2>
+                <p id="cta-desc" class="text-sm sm:text-base text-slate-300 max-w-xl mx-auto">
+                    Available for senior mobile/fullstack roles, offline-first &amp; GIS architecture consulting, or end-to-end product builds.
+                </p>
+                <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                    <button type="button" onclick="openContactModal()" class="px-6 py-3 rounded-2xl text-sm font-semibold text-slate-950 accent-bg hover:opacity-90 transition cursor-pointer">
+                        Start a Conversation
+                    </button>
+                    <button type="button" onclick="copyEmail()" class="px-6 py-3 rounded-2xl text-sm font-mono text-slate-200 bg-white/5 hover:bg-white/10 border border-white/15 transition cursor-pointer">
+                        kh.adham01@gmail.com
+                    </button>
+                    <a href="https://github.com/KHadham" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-2xl text-sm font-mono text-slate-200 bg-white/5 hover:bg-white/10 border border-white/15 transition">
+                        github.com/KHadham
+                    </a>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="border-t border-white/10 mt-12">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400 font-mono">
+                <div>© 2026 Khadam Ikhwanus S · (+62) 896 4384 9077 · Built as a static proof-of-work dossier.</div>
+                <div class="flex items-center gap-4">
+                    <a href="https://github.com/KHadham" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">github.com/KHadham</a>
+                    <button type="button" onclick="setMode('swe')" class="hover:text-white transition cursor-pointer">#swe</button>
+                    <button type="button" onclick="setMode('field')" class="hover:text-white transition cursor-pointer">#field</button>
+                    <button type="button" onclick="setMode('media')" class="hover:text-white transition cursor-pointer">#media</button>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- PROJECT CASE STUDY DETAIL MODAL -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div class="surface-card w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl border border-white/15 shadow-2xl">
+            <div class="relative h-56 sm:h-64 bg-slate-900">
+                <img id="modal-img" src="" alt="" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent"></div>
+                <button type="button" onclick="closeProjectModal()" aria-label="Close modal" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/60 hover:bg-black/80 text-white border border-white/15 flex items-center justify-center cursor-pointer">
+                    ✕
+                </button>
+                <div class="absolute bottom-4 left-6 right-6 space-y-1.5">
+                    <span id="modal-pillar" class="inline-block px-2.5 py-1 rounded-lg bg-black/60 border border-white/20 text-[11px] font-mono accent-text"></span>
+                    <h3 id="modal-title" class="text-xl sm:text-2xl font-bold text-white leading-snug"></h3>
+                </div>
+            </div>
+
+            <div class="p-6 space-y-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-4 space-y-1">
+                        <div class="text-[11px] font-mono uppercase text-slate-400">The Messy Problem</div>
+                        <p id="modal-problem" class="text-sm text-slate-200 leading-relaxed"></p>
+                    </div>
+                    <div class="rounded-2xl accent-soft-bg border accent-border p-4 space-y-1">
+                        <div class="text-[11px] font-mono uppercase accent-text">Tangible Outcome</div>
+                        <p id="modal-outcome" class="text-sm text-slate-100 leading-relaxed"></p>
+                    </div>
+                </div>
+
+                <div class="space-y-1.5">
+                    <div class="text-xs font-mono uppercase text-slate-400">Execution Breakdown</div>
+                    <p id="modal-details" class="text-sm text-slate-300 leading-relaxed"></p>
+                </div>
+
+                <div id="modal-tags" class="flex flex-wrap gap-2"></div>
+
+                <div class="flex items-center justify-end gap-3 pt-3 border-t border-white/10">
+                    <button type="button" onclick="closeProjectModal()" class="px-4 py-2 rounded-xl text-xs font-medium text-slate-300 hover:text-white bg-white/5 border border-white/10 cursor-pointer">
+                        Close
+                    </button>
+                    <button type="button" onclick="inquireAboutCurrentProject()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-950 accent-bg hover:opacity-90 cursor-pointer">
+                        Ask About This Work
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTACT / BOOKING INQUIRY MODAL -->
+    <div id="contact-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div class="surface-card w-full max-w-lg rounded-3xl border border-white/15 p-6 sm:p-7 space-y-5 shadow-2xl">
+            <div class="flex items-start justify-between gap-3">
+                <div>
+                    <div class="text-xs font-mono uppercase accent-text">Direct Line</div>
+                    <h3 class="text-xl font-bold text-white mt-0.5">Connect or Book a Project</h3>
+                </div>
+                <button type="button" onclick="closeContactModal()" aria-label="Close contact dialog" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer">
+                    ✕
+                </button>
+            </div>
+
+            <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+                <div>
+                    <label for="inquiry-type" class="block text-xs font-mono text-slate-400 mb-1.5">Relevant Pillar</label>
+                    <select id="inquiry-type" class="w-full rounded-xl bg-black/40 border border-white/15 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-white/40">
+                        <option value="swe">Senior React Native / Fullstack SWE / GIS &amp; Offline-First</option>
+                        <option value="field">Mountain Guiding / Overland Trip / Safa Outdoors Gear Rental</option>
+                        <option value="media">Drone Pilot / Travel Photography / Video Editing</option>
+                        <option value="multi">Combined Project (Tech + Outdoor/Media)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="sender-name" class="block text-xs font-mono text-slate-400 mb-1.5">Your Name / Organization</label>
+                    <input id="sender-name" type="text" required placeholder="e.g. Budi — Product Lead / Trip Organizer" class="w-full rounded-xl bg-black/40 border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-white/40">
+                </div>
+
+                <div>
+                    <label for="sender-message" class="block text-xs font-mono text-slate-400 mb-1.5">Brief Scope or Route Details</label>
+                    <textarea id="sender-message" rows="3" required placeholder="Share timeline, goals, or target dates..." class="w-full rounded-xl bg-black/40 border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-white/40"></textarea>
+                </div>
+
+                <div class="flex items-center justify-between gap-3 pt-2">
+                    <button type="button" onclick="copyEmail()" class="text-xs font-mono text-slate-400 hover:text-white underline cursor-pointer">
+                        Or copy kh.adham01@gmail.com
+                    </button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-slate-950 accent-bg hover:opacity-90 transition cursor-pointer">
+                        Send Message
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- CUSTOM TOAST MESSAGE BOX (No alert() used anywhere) -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="surface-card rounded-2xl border accent-border px-4 py-3 shadow-2xl flex items-center gap-3 max-w-sm">
+            <span class="w-2.5 h-2.5 rounded-full accent-bg shrink-0"></span>
+            <p id="toast-text" class="text-sm text-white font-medium"></p>
+        </div>
+    </div>
+
+    <!-- APPLICATION LOGIC & PORTFOLIO DATA -->
+    <script>
+        /**
+         * ============================================================================
+         * PORTFOLIO DATA STORE
+         * Grounded in Khadam Ikhwanus S's verified CV (Senior React Native & Fullstack)
+         * plus Field Operations and Media Production pillars.
+         * ============================================================================
+         */
+        const CONTACT_EMAIL = "kh.adham01@gmail.com";
+
+        const MODE_CONFIG = {
+            swe: {
+                subtitle: "Senior React Native & Fullstack Dev · ID",
+                badge: "Active Shape: Senior React Native & Fullstack SWE",
+                shapeLabel: "Vertical Spike #1 · Tech",
+                title: "Senior React Native & Fullstack Developer building offline-first, GIS, and real-time systems.",
+                desc: "Over 5 years delivering complex mobile and web solutions across enterprise, government, agritech, and e-commerce—combining robust offline-first & GIS engineering, automated CI/CD pipelines, and founder-level product sense at Safa Outdoors.",
+                primaryCta: "Inspect Shipped Systems",
+                secondaryCta: "Discuss Role / Contract",
+                workEyebrow: "Verified Production Case Studies",
+                workHeading: "Mobile, Fullstack & GIS Systems Delivered",
+                workSub: "Selected highlights from 20+ shipped applications across MitraTech Indonesia, Safa Outdoors, Telkom Indonesia, and enterprise clients.",
+                dossierTag: "Static Recruiter Dossier",
+                dossierTitle: "Built for Real-World Constraints, Not Hype",
+                dossierBody: "I architect software that has to work when cellular signals vanish—from remote palm oil plantations and emergency fire dispatches to QR-tracked camping gear warehouses. As Technical Co-Founder of Safa Outdoors, I bridge deep mobile/backend engineering directly with real business revenue.",
+                dossierBullets: [
+                    "5+ years shipping production React Native, TypeScript, Next.js, Node.js, and NestJS apps",
+                    "Specialized in offline-first data sync, GIS mapping (Mapbox/Leaflet), QR/GPS & real-time dashboards",
+                    "Hands-on DevOps release automation with Fastlane, GitHub Actions, CodePush, and Docker"
+                ],
+                toolkitTitle: "Technical Skills & Architecture Stack",
+                toolkitSub: "Production technologies verified across mobile, backend, web, and field-ready GIS.",
+                toolkitBadge: "Mon–Fri Core",
+                ctaEyebrow: "Mobile & Fullstack Engineering",
+                ctaTitle: "Need a Senior React Native & Fullstack Engineer who ships resilient products?",
+                ctaDesc: "Available for senior mobile/fullstack roles, offline-first & GIS architecture consulting, or end-to-end product builds.",
+                metrics: [
+                    { value: "5+ Yrs", label: "Senior Mobile & Fullstack", note: "React Native · Node · Next.js" },
+                    { value: "20+ Apps", label: "Production Systems", note: "Gov, Enterprise, AgriTech" },
+                    { value: "GIS + Sync", label: "Offline-First Specialty", note: "Mapbox, Leaflet, GPS, QR" },
+                    { value: "Co-Founder", label: "Safa Outdoors Tech", note: "Jandira & SewaCamp" }
+                ],
+                toolkit: [
+                    { title: "Mobile Development", items: ["React Native & TypeScript", "Redux Toolkit", "Offline-First Architecture", "Firebase & CodePush"] },
+                    { title: "Backend & Databases", items: ["Node.js & NestJS", "GraphQL, REST & WebSockets", "PostgreSQL, MySQL & Redis", "Laravel / PHP & Firestore"] },
+                    { title: "Web Development", items: ["Next.js & React", "Remix Framework", "Tailwind CSS & Responsive UI", "jQuery & Legacy Integrations"] },
+                    { title: "DevOps, Cloud & GIS", items: ["GitHub Actions & Fastlane", "Docker Containers", "GIS · Mapbox & Leaflet", "Basic AWS & GCP"] }
+                ]
+            },
+
+            field: {
+                subtitle: "Mountain Guide & Overland Ops · ID",
+                badge: "Active Shape: Field & Travel Specialist",
+                shapeLabel: "Vertical Spike #2 · Field Ops",
+                title: "Mountain guiding, overland transport, and outdoor gear logistics built on safety.",
+                desc: "Weekends and long holidays belong in the field. I lead small-group mountain treks, manage porter and camp logistics, drive long-haul overland routes, and operate an independent outdoor equipment rental fleet across Indonesia.",
+                primaryCta: "View Field Operations",
+                secondaryCta: "Plan a Trip or Rental",
+                workEyebrow: "Field Track Record",
+                workHeading: "Expeditions, Logistics & Gear Fleet",
+                workSub: "Hands-on operational execution in unpredictable terrain where reliability and clear leadership matter most.",
+                dossierTag: "Field Readiness",
+                dossierTitle: "Calm Execution When Plans Break",
+                dossierBody: "Weather shifts, vehicles break down, and altitudes test hikers' stamina. Running real-world trips teaches decisive triage, empathetic client communication, and strict safety margins that no classroom can replicate.",
+                dossierBullets: [
+                    "End-to-end trip management: route planning, permits, porter coordination, and camp setup",
+                    "Experienced overland driver for multi-day Java–Bali–Lombok itineraries",
+                    "Direct-to-traveler outdoor gear rental with inspected tents, sleeping systems, and packs"
+                ],
+                toolkitTitle: "Operational Capabilities & Fleet",
+                toolkitSub: "Field roles and logistics handled directly without middlemen.",
+                toolkitBadge: "Weekend & Holiday",
+                ctaEyebrow: "Expeditions & Gear",
+                ctaTitle: "Planning a private mountain trip or overland journey?",
+                ctaDesc: "Book guiding, transport, porter coordination, and inspected outdoor gear directly from one accountable operator.",
+                metrics: [
+                    { value: "40+", label: "Guided Expeditions", note: "Java, Bali & Nusa Tenggara" },
+                    { value: "100%", label: "Safe Return Record", note: "Strict Weather Protocols" },
+                    { value: "60+ Units", label: "Maintained Rental Gear", note: "Tents, Carriers, Stoves" },
+                    { value: "End-to-End", label: "Guide + Driver + Porter", note: "Zero Coordination Gaps" }
+                ],
+                toolkit: [
+                    { title: "Mountain Leadership", items: ["Route & Pace Management", "Weather Risk Assessment", "Basic Wilderness First Aid", "Camp & Hydration Ops"] },
+                    { title: "Transport & Logistics", items: ["Long-Haul Overland Driving", "Permit & Basecamp Liaison", "Porter Team Coordination", "Emergency Rerouting"] },
+                    { title: "Outdoor Rental Fleet", items: ["Ultralight 2P/4P Tents", "55L–70L Ergonomic Packs", "Cold-Weather Sleeping Bags", "Cooksets & Navigation Gear"] },
+                    { title: "Client Experience", items: ["Private & Small Groups", "Beginner-Friendly Briefing", "Custom Flexible Itineraries", "Transparent Direct Pricing"] }
+                ]
+            },
+
+            media: {
+                subtitle: "Drone Pilot & Visual Producer · ID",
+                badge: "Active Shape: Aerial & Travel Media",
+                shapeLabel: "Vertical Spike #3 · Media",
+                title: "Capturing raw mountain expeditions from summit ridge to final color-graded cut.",
+                desc: "I don't just operate cameras in controlled studios—I carry drones, mirrorless rigs, and stabilizers up 3,000m ridges in wind and cold to document authentic outdoor stories, travel brands, and expedition aftermovies.",
+                primaryCta: "Browse Visual Reel & Projects",
+                secondaryCta: "Book Media Coverage",
+                workEyebrow: "Selected Productions",
+                workHeading: "Aerial Cinematography, Photo & Edit",
+                workSub: "Full-pipeline visual storytelling produced under rugged outdoor field conditions.",
+                dossierTag: "Production Pipeline",
+                dossierTitle: "Shoot in the Elements, Deliver Clean Edits",
+                dossierBody: "Most videographers struggle with steep elevation gain, and most guides don't know exposure triangles or color grading. Combining physical mountain endurance with media production lets me capture angles few crews can reach.",
+                dossierBullets: [
+                    "High-altitude & mountain ridge drone operations with disciplined battery/wind management",
+                    "Documentary-style photography capturing candid human moments and vast landscapes",
+                    "Complete post-production: narrative pacing, sound design, and color grading"
+                ],
+                toolkitTitle: "Camera, Drone & Post-Production Kit",
+                toolkitSub: "Lightweight, weather-sealed kit optimized for expedition weight limits.",
+                toolkitBadge: "Capture to Final Cut",
+                ctaEyebrow: "Visual Documentation",
+                ctaTitle: "Need authentic outdoor photography, drone footage, or an aftermovie?",
+                ctaDesc: "Available for expedition documentation, outdoor brand campaigns, and travel story editing.",
+                metrics: [
+                    { value: "4K / 60", label: "Aerial & Ground Capture", note: "10-Bit Color Pipeline" },
+                    { value: "3,000m+", label: "High-Altitude Flight Ops", note: "Mountain Wind Tested" },
+                    { value: "Full-Cycle", label: "Shoot · Sound · Color", note: "Single-Operator Agility" },
+                    { value: "72 Hr", label: "Highlight Turnaround", note: "Fast Post-Trip Delivery" }
+                ],
+                toolkit: [
+                    { title: "Aerial Operations", items: ["Compact Mountain Drone", "ND Filter Exposure Control", "Ridge & Tracking Shots", "Safe Airspace Planning"] },
+                    { title: "Photo & Video Capture", items: ["Weather-Sealed Mirrorless", "Wide Landscape & Prime Glass", "Compact Gimbal Stabilization", "Field Audio Capture"] },
+                    { title: "Post-Production", items: ["DaVinci Resolve Color", "Premiere Pro Editing", "Lightroom Photo Grading", "Sound Design & Pacing"] },
+                    { title: "Deliverables", items: ["Expedition Aftermovies", "Vertical Reels / Shorts", "High-Res Photo Galleries", "Outdoor Gear Lookbooks"] }
+                ]
+            }
+        };
+
+        /**
+         * Pixel-Aligned Character Profile Illustrations for each Shape.
+         * All 3 SVGs share the exact same 560x400 viewBox and character silhouette coordinates
+         * (head at x=280, y=156; shoulders y=218..400) so switching tabs sweeps the undraggable
+         * slider seamlessly across the person—transforming outfit, gear, and environment!
+         */
+        const PROFILE_ILLUSTRATIONS = {
+            swe: {
+                shortLabel: "React Native & Fullstack",
+                caption: "Weekday mode: architecting offline-first mobile apps, GIS systems & fullstack APIs.",
+                svg: `
+                    <svg viewBox="0 0 560 400" preserveAspectRatio="xMidYMid slice" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="sweBg" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#07101f"/>
+                                <stop offset="100%" stop-color="#0e1b33"/>
+                            </linearGradient>
+                            <radialGradient id="laptopGlow" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34"/>
+                                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+                            </radialGradient>
+                            <linearGradient id="hoodieGrad" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#1e293b"/>
+                                <stop offset="100%" stop-color="#0f172a"/>
+                            </linearGradient>
+                        </defs>
+
+                        <!-- Backdrop & Technical Grid -->
+                        <rect width="560" height="400" fill="url(#sweBg)"/>
+                        <g stroke="#38bdf8" stroke-opacity="0.08" stroke-width="1">
+                            <path d="M0 60 H560 M0 120 H560 M0 180 H560 M0 240 H560 M0 300 H560 M0 360 H560"/>
+                            <path d="M70 0 V400 M140 0 V400 M210 0 V400 M280 0 V400 M350 0 V400 M420 0 V400 M490 0 V400"/>
+                        </g>
+
+                        <!-- Floating Code Window (Left) -->
+                        <g transform="translate(26, 78)">
+                            <rect width="146" height="88" rx="12" fill="#0f172a" fill-opacity="0.9" stroke="#38bdf8" stroke-opacity="0.35"/>
+                            <circle cx="16" cy="14" r="3" fill="#38bdf8"/>
+                            <circle cx="27" cy="14" r="3" fill="#818cf8"/>
+                            <circle cx="38" cy="14" r="3" fill="#34d399"/>
+                            <rect x="14" y="28" width="84" height="6" rx="3" fill="#38bdf8" fill-opacity="0.7"/>
+                            <rect x="24" y="42" width="102" height="6" rx="3" fill="#94a3b8" fill-opacity="0.5"/>
+                            <rect x="24" y="56" width="76" height="6" rx="3" fill="#818cf8" fill-opacity="0.7"/>
+                            <rect x="14" y="70" width="54" height="6" rx="3" fill="#34d399" fill-opacity="0.65"/>
+                        </g>
+
+                        <!-- Floating Metrics Card (Right) -->
+                        <g transform="translate(396, 94)">
+                            <rect width="136" height="72" rx="12" fill="#0f172a" fill-opacity="0.9" stroke="#818cf8" stroke-opacity="0.35"/>
+                            <text x="14" y="24" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="9">BUILD · PASS</text>
+                            <path d="M14 54 L42 44 L68 48 L96 34 L122 30" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+                            <circle cx="122" cy="30" r="3.5" fill="#34d399"/>
+                        </g>
+
+                        <!-- Subtle Screen Light Aura -->
+                        <circle cx="280" cy="240" r="140" fill="url(#laptopGlow)"/>
+
+                        <!-- CHARACTER: Exact Shared Silhouette Center X=280 -->
+                        <!-- Torso / Tech Hoodie -->
+                        <path d="M180 400 C184 290, 206 232, 250 222 L310 222 C354 232, 376 290, 380 400 Z" fill="url(#hoodieGrad)" stroke="#38bdf8" stroke-opacity="0.3" stroke-width="1.5"/>
+                        <!-- Hoodie Collar & Drawstrings -->
+                        <path d="M244 222 Q280 250 316 222" fill="none" stroke="#334155" stroke-width="10" stroke-linecap="round"/>
+                        <path d="M262 238 L260 278 M298 238 L300 278" stroke="#7dd3fc" stroke-opacity="0.7" stroke-width="2.2" stroke-linecap="round"/>
+
+                        <!-- Neck -->
+                        <rect x="264" y="192" width="32" height="34" rx="12" fill="#d9a074"/>
+                        <path d="M264 202 Q280 212 296 202 L296 212 Q280 220 264 212 Z" fill="#b97f54" fill-opacity="0.45"/>
+
+                        <!-- Ears -->
+                        <circle cx="242" cy="158" r="9" fill="#d9a074"/>
+                        <circle cx="318" cy="158" r="9" fill="#d9a074"/>
+
+                        <!-- Head -->
+                        <rect x="244" y="112" width="72" height="86" rx="34" fill="#e4b087"/>
+
+                        <!-- Neat Dark Hair (SWE) -->
+                        <path d="M241 148 C240 108, 260 98, 284 100 C312 102, 322 118, 319 148 C314 130, 304 123, 286 122 C264 121, 251 130, 241 148 Z" fill="#181c24"/>
+                        <path d="M254 114 Q280 104 306 116" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+
+                        <!-- Face Features -->
+                        <path d="M258 144 Q266 140 273 144" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
+                        <path d="M287 144 Q294 140 302 144" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
+                        <circle cx="266" cy="154" r="3.2" fill="#0f172a"/>
+                        <circle cx="294" cy="154" r="3.2" fill="#0f172a"/>
+                        <!-- Confident Smile -->
+                        <path d="M270 175 Q280 182 290 175" fill="none" stroke="#7c4a2d" stroke-width="2.4" stroke-linecap="round"/>
+
+                        <!-- Sleek Eyeglasses with Cyan Reflection -->
+                        <g stroke="#38bdf8" stroke-width="2.2" fill="#38bdf8" fill-opacity="0.12">
+                            <rect x="252" y="146" width="24" height="16" rx="5"/>
+                            <rect x="284" y="146" width="24" height="16" rx="5"/>
+                            <line x1="276" y1="153" x2="284" y2="153"/>
+                        </g>
+
+                        <!-- Arms & Hands Holding Laptop -->
+                        <path d="M196 290 C186 322, 194 352, 222 356" fill="none" stroke="#1e293b" stroke-width="26" stroke-linecap="round"/>
+                        <path d="M364 290 C374 322, 366 352, 338 356" fill="none" stroke="#1e293b" stroke-width="26" stroke-linecap="round"/>
+
+                        <!-- Sleek Silver Laptop Held in Front -->
+                        <g transform="translate(204, 268)">
+                            <!-- Laptop Lid -->
+                            <rect x="0" y="0" width="152" height="96" rx="10" fill="#cbd5e1" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.5"/>
+                            <rect x="6" y="6" width="140" height="84" rx="7" fill="#e2e8f0"/>
+                            <!-- Minimalist Tech Emblem on Lid -->
+                            <polygon points="76,34 88,48 76,62 64,48" fill="#0f172a" fill-opacity="0.85"/>
+                            <circle cx="76" cy="48" r="3.5" fill="#38bdf8"/>
+                            <!-- Laptop Base Edge -->
+                            <rect x="-8" y="94" width="168" height="10" rx="5" fill="#94a3b8"/>
+                        </g>
+
+                        <!-- Hands Gripping Sides of Laptop -->
+                        <rect x="196" y="330" width="22" height="24" rx="9" fill="#e4b087"/>
+                        <rect x="342" y="330" width="22" height="24" rx="9" fill="#e4b087"/>
+
+                        <!-- Steaming Coffee Mug Floating Corner Detail -->
+                        <g transform="translate(422, 304)">
+                            <rect x="0" y="16" width="32" height="34" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-opacity="0.45"/>
+                            <path d="M32 23 C42 23, 42 40, 32 40" fill="none" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="2.5"/>
+                            <path d="M10 10 Q14 4 10 -2 M21 10 Q25 4 21 -2" fill="none" stroke="#7dd3fc" stroke-opacity="0.6" stroke-width="1.8" stroke-linecap="round"/>
+                        </g>
+
+                        <!-- Bottom Ambient Label -->
+                        <text x="280" y="388" text-anchor="middle" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.5">MON–FRI · REACT NATIVE · FULLSTACK · GIS</text>
+                    </svg>
+                `
+            },
+
+            field: {
+                shortLabel: "Field Ops",
+                caption: "Weekend mode: jungle hat on, 60L carrier loaded, leading mountain & overland trips.",
+                svg: `
+                    <svg viewBox="0 0 560 400" preserveAspectRatio="xMidYMid slice" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="fieldSky" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#111a12"/>
+                                <stop offset="60%" stop-color="#242213"/>
+                                <stop offset="100%" stop-color="#422c12"/>
+                            </linearGradient>
+                            <radialGradient id="ridgeSun" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.55"/>
+                                <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+                            </radialGradient>
+                            <linearGradient id="jacketGrad" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#4d5d3b"/>
+                                <stop offset="100%" stop-color="#2e3a23"/>
+                            </linearGradient>
+                        </defs>
+
+                        <!-- Mountain Sunrise Sky -->
+                        <rect width="560" height="400" fill="url(#fieldSky)"/>
+                        <circle cx="145" cy="128" r="115" fill="url(#ridgeSun)"/>
+                        <circle cx="145" cy="128" r="24" fill="#fde68a" fill-opacity="0.85"/>
+
+                        <!-- Distant Volcanic Peaks & Pine Ridge -->
+                        <path d="M0 295 L95 190 L195 255 L345 148 L470 242 L560 180 L560 400 L0 400 Z" fill="#182217"/>
+                        <path d="M0 335 L130 265 L290 315 L455 252 L560 300 L560 400 L0 400 Z" fill="#111811"/>
+
+                        <!-- Basecamp Tent Detail on Left Ridge -->
+                        <g transform="translate(52, 274)">
+                            <polygon points="0,24 22,-6 44,24" fill="#f59e0b" fill-opacity="0.9"/>
+                            <polygon points="22,-6 44,24 28,24" fill="#b45309"/>
+                            <polygon points="15,24 22,8 29,24" fill="#fef3c7"/>
+                        </g>
+
+                        <!-- Elevation Waypoint Pill (Right Sky) -->
+                        <g transform="translate(402, 74)">
+                            <rect width="128" height="44" rx="10" fill="#111811" fill-opacity="0.85" stroke="#f59e0b" stroke-opacity="0.5"/>
+                            <text x="12" y="20" fill="#fbbf24" font-family="JetBrains Mono, monospace" font-size="9">ELEV · 3,265m</text>
+                            <text x="12" y="34" fill="#bef264" font-family="JetBrains Mono, monospace" font-size="9">TRAIL CLEAR</text>
+                        </g>
+
+                        <!-- 60L HIKING CARRIER BACKPACK BEHIND CHARACTER -->
+                        <g>
+                            <!-- Trekking Pole Tucked Behind Pack -->
+                            <line x1="378" y1="86" x2="366" y2="345" stroke="#cbd5e1" stroke-width="3.5" stroke-linecap="round"/>
+                            <rect x="373" y="82" width="10" height="22" rx="4" fill="#1e293b"/>
+                            <circle cx="378" cy="112" r="5" fill="#f59e0b"/>
+
+                            <!-- Rolled Sleeping Mat on Top of Carrier -->
+                            <rect x="206" y="138" width="148" height="32" rx="16" fill="#d97706" stroke="#fbbf24" stroke-opacity="0.65" stroke-width="1.5"/>
+                            <line x1="234" y1="138" x2="234" y2="170" stroke="#1c1917" stroke-width="4"/>
+                            <line x1="326" y1="138" x2="326" y2="170" stroke="#1c1917" stroke-width="4"/>
+
+                            <!-- Main Carrier Pack Body -->
+                            <rect x="176" y="164" width="208" height="196" rx="26" fill="#2c3325" stroke="#84cc16" stroke-opacity="0.45" stroke-width="1.5"/>
+                            <!-- Side Gear Pockets -->
+                            <rect x="164" y="214" width="22" height="86" rx="10" fill="#3f4a34" stroke="#1a2016"/>
+                            <rect x="374" y="214" width="22" height="86" rx="10" fill="#3f4a34" stroke="#1a2016"/>
+                        </g>
+
+                        <!-- CHARACTER: Exact Shared Silhouette Center X=280 -->
+                        <!-- Outdoor Field Jacket -->
+                        <path d="M180 400 C184 290, 206 232, 250 222 L310 222 C354 232, 376 290, 380 400 Z" fill="url(#jacketGrad)" stroke="#84cc16" stroke-opacity="0.35" stroke-width="1.5"/>
+                        <!-- Jacket Zipper & High Collar -->
+                        <line x1="280" y1="226" x2="280" y2="400" stroke="#1f2818" stroke-width="3"/>
+                        <path d="M248 218 L280 242 L312 218" fill="none" stroke="#657a4c" stroke-width="8" stroke-linejoin="round"/>
+
+                        <!-- Carrier Padded Shoulder Straps & Chest Sternum Buckle -->
+                        <path d="M224 226 C216 280, 218 335, 224 400" fill="none" stroke="#1c1f1a" stroke-width="18" stroke-linecap="round"/>
+                        <path d="M336 226 C344 280, 342 335, 336 400" fill="none" stroke="#1c1f1a" stroke-width="18" stroke-linecap="round"/>
+                        <path d="M224 226 C216 280, 218 335, 224 400" fill="none" stroke="#f59e0b" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="10 10"/>
+                        <path d="M336 226 C344 280, 342 335, 336 400" fill="none" stroke="#f59e0b" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="10 10"/>
+                        <!-- Chest Strap & Buckle -->
+                        <rect x="220" y="286" width="120" height="10" rx="4" fill="#18181b"/>
+                        <rect x="268" y="283" width="24" height="16" rx="4" fill="#f59e0b"/>
+
+                        <!-- Handy Talkie / Mountain Radio Clipped on Left Strap -->
+                        <g transform="translate(206, 250)">
+                            <line x1="8" y1="0" x2="8" y2="-22" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+                            <rect x="0" y="0" width="22" height="34" rx="5" fill="#0f172a" stroke="#f59e0b" stroke-width="1.2"/>
+                            <circle cx="11" cy="12" r="3" fill="#84cc16"/>
+                            <rect x="5" y="20" width="12" height="8" rx="2" fill="#334155"/>
+                        </g>
+
+                        <!-- Neck -->
+                        <rect x="264" y="192" width="32" height="34" rx="12" fill="#d9a074"/>
+                        <path d="M264 202 Q280 212 296 202 L296 212 Q280 220 264 212 Z" fill="#b97f54" fill-opacity="0.45"/>
+
+                        <!-- Ears -->
+                        <circle cx="242" cy="158" r="9" fill="#d9a074"/>
+                        <circle cx="318" cy="158" r="9" fill="#d9a074"/>
+
+                        <!-- Head -->
+                        <rect x="244" y="112" width="72" height="86" rx="34" fill="#e4b087"/>
+
+                        <!-- Face Features (Same Alignment!) -->
+                        <path d="M258 144 Q266 140 273 144" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
+                        <path d="M287 144 Q294 140 302 144" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
+                        <circle cx="266" cy="154" r="3.2" fill="#0f172a"/>
+                        <circle cx="294" cy="154" r="3.2" fill="#0f172a"/>
+                        <path d="M270 175 Q280 183 290 175" fill="none" stroke="#7c4a2d" stroke-width="2.4" stroke-linecap="round"/>
+
+                        <!-- JUNGLE HAT (Boonie / Rimba Hat) + Chin Cord -->
+                        <g>
+                            <!-- Chin Strap Cord Looping Under Chin -->
+                            <path d="M244 134 C244 184, 260 214, 280 216 C300 214, 316 184, 316 134" fill="none" stroke="#362f23" stroke-width="2.2"/>
+                            <circle cx="280" cy="216" r="4" fill="#f59e0b"/>
+                            <!-- Back Brim Shadow -->
+                            <ellipse cx="280" cy="128" rx="76" ry="18" fill="#524934"/>
+                            <!-- Hat Crown -->
+                            <path d="M238 124 C240 94, 254 88, 280 88 C306 88, 320 94, 322 124 Z" fill="#8b7d5b" stroke="#524934" stroke-width="1.5"/>
+                            <!-- Utility Webbing Band Around Crown -->
+                            <rect x="239" y="112" width="82" height="10" rx="3" fill="#4d5d3b"/>
+                            <line x1="255" y1="112" x2="255" y2="122" stroke="#2c3521" stroke-width="2"/>
+                            <line x1="280" y1="112" x2="280" y2="122" stroke="#2c3521" stroke-width="2"/>
+                            <line x1="305" y1="112" x2="305" y2="122" stroke="#2c3521" stroke-width="2"/>
+                            <!-- Wide Floppy Front Jungle Hat Brim -->
+                            <path d="M202 128 Q280 144 358 128 Q340 116 280 118 Q220 116 202 128 Z" fill="#a2926b" stroke="#63583f" stroke-width="1.5"/>
+                        </g>
+
+                        <!-- Hands Gripping Carrier Straps & Holding Compass -->
+                        <rect x="210" y="322" width="24" height="24" rx="9" fill="#e4b087"/>
+                        <rect x="326" y="322" width="24" height="24" rx="9" fill="#e4b087"/>
+
+                        <!-- Trail Map / Compass Card in Front Waist -->
+                        <g transform="translate(254, 322)">
+                            <circle cx="26" cy="22" r="20" fill="#182016" stroke="#f59e0b" stroke-width="2"/>
+                            <polygon points="26,8 31,22 26,36 21,22" fill="#f59e0b"/>
+                            <polygon points="26,22 31,22 26,36 21,22" fill="#cbd5e1"/>
+                        </g>
+
+                        <!-- Bottom Ambient Label -->
+                        <text x="280" y="388" text-anchor="middle" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.5">WEEKEND · GUIDE · CARRIER · OVERLAND</text>
+                    </svg>
+                `
+            },
+
+            media: {
+                shortLabel: "Media Prod",
+                caption: "On-trail mode: camera rigged, drone airborne, capturing 4K mountain stories.",
+                svg: `
+                    <svg viewBox="0 0 560 400" preserveAspectRatio="xMidYMid slice" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="mediaSky" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#170d20"/>
+                                <stop offset="58%" stop-color="#531b3d"/>
+                                <stop offset="100%" stop-color="#c24135"/>
+                            </linearGradient>
+                            <radialGradient id="sunsetAura" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#fef08a" stop-opacity="0.7"/>
+                                <stop offset="45%" stop-color="#fb7185" stop-opacity="0.35"/>
+                                <stop offset="100%" stop-color="#fb7185" stop-opacity="0"/>
+                            </radialGradient>
+                            <linearGradient id="vestGrad" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#272028"/>
+                                <stop offset="100%" stop-color="#130f14"/>
+                            </linearGradient>
+                        </defs>
+
+                        <!-- Cinematic Sunset Backdrop -->
+                        <rect width="560" height="400" fill="url(#mediaSky)"/>
+                        <circle cx="430" cy="145" r="120" fill="url(#sunsetAura)"/>
+                        <circle cx="430" cy="145" r="28" fill="#fef3c7" fill-opacity="0.9"/>
+
+                        <!-- Layered Ridge Silhouette -->
+                        <path d="M0 305 L110 218 L235 274 L385 185 L560 255 L560 400 L0 400 Z" fill="#231222"/>
+                        <path d="M0 345 L180 288 L370 335 L560 280 L560 400 L0 400 Z" fill="#130914"/>
+
+                        <!-- Subtle Camera Viewfinder Guides & Corner Brackets -->
+                        <g stroke="#ffffff" stroke-opacity="0.14" stroke-width="1">
+                            <line x1="186" y1="0" x2="186" y2="400"/>
+                            <line x1="374" y1="0" x2="374" y2="400"/>
+                            <line x1="0" y1="133" x2="560" y2="133"/>
+                            <line x1="0" y1="266" x2="560" y2="266"/>
+                        </g>
+                        <g stroke="#fda4af" stroke-opacity="0.65" stroke-width="2" fill="none">
+                            <path d="M22 66 V50 H38 M538 66 V50 H522 M22 346 V362 H38 M538 346 V362 H522"/>
+                        </g>
+
+                        <!-- Hovering Camera Drone in Upper Right Sky -->
+                        <g transform="translate(428, 92)">
+                            <!-- Spinning Rotor Motion Blurs -->
+                            <ellipse cx="-26" cy="-8" rx="16" ry="3" fill="#fda4af" fill-opacity="0.55"/>
+                            <ellipse cx="26" cy="-8" rx="16" ry="3" fill="#fda4af" fill-opacity="0.55"/>
+                            <!-- Drone Arms & Body -->
+                            <path d="M-26 -4 L26 -4" stroke="#e2e8f0" stroke-width="3.5" stroke-linecap="round"/>
+                            <rect x="-13" y="-7" width="26" height="12" rx="5" fill="#1e293b" stroke="#fb7185" stroke-width="1.2"/>
+                            <!-- Gimbal Camera Under Drone -->
+                            <circle cx="0" cy="8" r="4.5" fill="#0f172a" stroke="#fbbf24" stroke-width="1.2"/>
+                            <circle cx="-22" cy="-3" r="2" fill="#34d399"/>
+                            <circle cx="22" cy="-3" r="2" fill="#fb7185"/>
+                        </g>
+
+                        <!-- REC Telemetry Pill (Upper Left) -->
+                        <g transform="translate(28, 76)">
+                            <rect width="114" height="32" rx="9" fill="#09070a" fill-opacity="0.75" stroke="#fb7185" stroke-opacity="0.45"/>
+                            <circle cx="16" cy="16" r="4" fill="#fb7185"/>
+                            <text x="27" y="19" fill="#fecdd3" font-family="JetBrains Mono, monospace" font-size="9">REC · 4K 60</text>
+                        </g>
+
+                        <!-- CHARACTER: Exact Shared Silhouette Center X=280 -->
+                        <!-- Obsidian Media Utility Vest -->
+                        <path d="M180 400 C184 290, 206 232, 250 222 L310 222 C354 232, 376 290, 380 400 Z" fill="url(#vestGrad)" stroke="#fb7185" stroke-opacity="0.35" stroke-width="1.5"/>
+                        <!-- Inner Dark Tee & Vest Pockets -->
+                        <path d="M248 222 L280 264 L312 222 Z" fill="#0f0b12"/>
+                        <rect x="208" y="274" width="28" height="24" rx="5" fill="#1a141d" stroke="#fb7185" stroke-opacity="0.35"/>
+                        <rect x="324" y="274" width="28" height="24" rx="5" fill="#1a141d" stroke="#fb7185" stroke-opacity="0.35"/>
+
+                        <!-- Camera Neck Strap -->
+                        <path d="M254 218 L244 294 M306 218 L316 294" stroke="#fb7185" stroke-width="4.5" stroke-linecap="round"/>
+
+                        <!-- Neck -->
+                        <rect x="264" y="192" width="32" height="34" rx="12" fill="#d9a074"/>
+                        <path d="M264 202 Q280 212 296 202 L296 212 Q280 220 264 212 Z" fill="#b97f54" fill-opacity="0.45"/>
+
+                        <!-- Ears -->
+                        <circle cx="242" cy="158" r="9" fill="#d9a074"/>
+                        <circle cx="318" cy="158" r="9" fill="#d9a074"/>
+
+                        <!-- Head -->
+                        <rect x="244" y="112" width="72" height="86" rx="34" fill="#e4b087"/>
+
+                        <!-- Low-Profile Media Cap (Reversed Brim Vibe) -->
+                        <g>
+                            <path d="M241 136 C241 102, 258 94, 280 94 C302 94, 319 102, 319 136 Z" fill="#18151d" stroke="#fb7185" stroke-opacity="0.45" stroke-width="1.4"/>
+                            <!-- Cap Front Trim -->
+                            <path d="M242 134 Q280 124 318 134" fill="none" stroke="#fb7185" stroke-width="3"/>
+                            <!-- Side Back-Brim Tab -->
+                            <path d="M316 124 L338 128 C340 134, 336 139, 318 136 Z" fill="#0f0d13"/>
+                        </g>
+
+                        <!-- Face Features (Same Alignment!) -->
+                        <path d="M258 144 Q266 140 273 144" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
+                        <path d="M287 144 Q294 140 302 144" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
+                        <circle cx="266" cy="154" r="3.2" fill="#0f172a"/>
+                        <circle cx="294" cy="154" r="3.2" fill="#0f172a"/>
+                        <path d="M270 175 Q280 182 290 175" fill="none" stroke="#7c4a2d" stroke-width="2.4" stroke-linecap="round"/>
+
+                        <!-- Arms Raising Camera -->
+                        <path d="M196 292 C188 324, 198 346, 224 342" fill="none" stroke="#1f1822" stroke-width="26" stroke-linecap="round"/>
+                        <path d="M364 292 C372 324, 362 346, 336 342" fill="none" stroke="#1f1822" stroke-width="26" stroke-linecap="round"/>
+
+                        <!-- Mirrorless Cinema Camera Held in Center Chest Zone -->
+                        <g transform="translate(216, 282)">
+                            <!-- Hotshoe Shotgun Mic -->
+                            <rect x="46" y="-14" width="36" height="10" rx="5" fill="#334155"/>
+                            <rect x="61" y="-4" width="6" height="8" fill="#64748b"/>
+                            <!-- Camera Body -->
+                            <rect x="0" y="6" width="128" height="74" rx="12" fill="#0f172a" stroke="#fb7185" stroke-opacity="0.6" stroke-width="1.6"/>
+                            <!-- Top Shutter Dial & Red Rec Button -->
+                            <rect x="14" y="0" width="22" height="7" rx="3" fill="#475569"/>
+                            <circle cx="106" cy="19" r="4" fill="#fb7185"/>
+                            <!-- Multi-Element Cinema Lens Barrel -->
+                            <circle cx="64" cy="44" r="28" fill="#1e293b" stroke="#94a3b8" stroke-width="2.5"/>
+                            <circle cx="64" cy="44" r="20" fill="#090d16" stroke="#fb7185" stroke-opacity="0.6" stroke-width="1.5"/>
+                            <circle cx="64" cy="44" r="11" fill="#1e1b4b"/>
+                            <!-- Lens Glass Glint -->
+                            <circle cx="58" cy="38" r="4" fill="#fef08a" fill-opacity="0.85"/>
+                            <circle cx="71" cy="50" r="2" fill="#fb7185" fill-opacity="0.8"/>
+                        </g>
+
+                        <!-- Hands Gripping Camera Body & Lens Ring -->
+                        <rect x="204" y="314" width="22" height="26" rx="9" fill="#e4b087"/>
+                        <rect x="334" y="314" width="22" height="26" rx="9" fill="#e4b087"/>
+
+                        <!-- Bottom Color Timeline Label -->
+                        <text x="280" y="388" text-anchor="middle" fill="#fda4af" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.5">ON-TRAIL · DRONE · PHOTO · COLOR GRADE</text>
+                    </svg>
+                `
+            }
+        };
+
+        /**
+         * All Portfolio Projects (Tagged by Pillar)
+         * Images use clean Unsplash scenes with automatic onerror fallback to placehold.co.
+         */
+        const PROJECTS = [
+            {
+                id: "sewacamp-safa",
+                pillars: ["swe", "field"],
+                pillarLabel: "SWE + Field Ops · Co-Founder",
+                badgeColor: "text-emerald-300 border-emerald-400/30 bg-emerald-500/15",
+                title: "SewaCamp — Safa Outdoors Rental & Inventory System",
+                summary: "End-to-end outdoor gear rental and inventory management app featuring QR/barcode tracking, automated scheduling, and photo-verified damage reporting.",
+                image: "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=900&q=80",
+                fallback: "https://placehold.co/900x600/121821/34d399?text=SewaCamp+Safa+Outdoors",
+                problem: "Manual spreadsheet tracking for tents, carriers, and camping kits caused double bookings during holiday peaks and made it hard to audit returned gear damage.",
+                outcome: "Automated end-to-end inventory and booking workflows for Safa Outdoors, drastically cutting manual administrative work and eliminating scheduling conflicts.",
+                details: "Built as Technical Co-Founder using React Native and Firebase (Firestore/Realtime Database). Includes real-time QR/barcode check-in/out scanning, automated rental scheduling, and structured damage reports with photo uploads.",
+                tags: ["React Native", "Firebase", "QR/Barcode", "Inventory Ops", "Safa Outdoors"]
+            },
+            {
+                id: "jandira-safa",
+                pillars: ["swe", "field"],
+                pillarLabel: "SWE + Field Ops · Co-Founder",
+                badgeColor: "text-emerald-300 border-emerald-400/30 bg-emerald-500/15",
+                title: "Jandira — Travel Management & Itinerary Booking App",
+                summary: "Direct-to-traveler trip platform for Safa Outdoors enabling users to build multi-destination itineraries, pay securely, and receive WhatsApp notifications.",
+                image: "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=900&q=80",
+                fallback: "https://placehold.co/900x600/121821/38bdf8?text=Jandira+Travel+Platform",
+                problem: "Relying on third-party travel marketplaces cut margins and disconnected customer communication across fragmented manual chats.",
+                outcome: "Empowered hikers and travelers to discover camping spots, customize itineraries, and complete verified bookings directly with automated WhatsApp alerts.",
+                details: "Designed and engineered the multi-destination itinerary builder, secure booking & payment gateway integration, and automated WhatsApp notification gateway to keep travelers and guides aligned.",
+                tags: ["Fullstack", "Payment Gateway", "WhatsApp API", "Itinerary Builder", "Safa Outdoors"]
+            },
+            {
+                id: "ispn-agree-gis",
+                pillars: ["swe"],
+                pillarLabel: "Offline-First GIS · MitraTech & Telkom",
+                badgeColor: "text-sky-300 border-sky-400/30 bg-sky-500/15",
+                title: "ISPN & Agree Field Assistant — Offline GIS Land Surveyors",
+                summary: "Field-hardened mobile surveying platforms for palm oil plantations (ISPN) and agricultural plots (Agree Field Assistant) engineered for zero-signal zones.",
+                image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80",
+                fallback: "https://placehold.co/900x600/111827/38bdf8?text=Offline+GIS+Surveyor",
+                problem: "Field surveyors in remote plantations and farmland lacked reliable cellular coverage, causing lost survey forms and inaccurate manual land measurements.",
+                outcome: "Enabled accurate GPS plot boundary drawing and offline crop/land data collection with resilient background synchronization to central web dashboards.",
+                details: "Architected offline-first local storage and conflict-safe sync engines integrated with GIS/Mapbox/Leaflet boundary drawing tools and live GPS telemetry for enterprise and AgriTech teams.",
+                tags: ["React Native", "Offline-First", "GIS / Mapbox", "GPS Mapping", "Data Sync"]
+            },
+            {
+                id: "sipilu-simpadam",
+                pillars: ["swe"],
+                pillarLabel: "Real-Time Civic GIS · MitraTech",
+                badgeColor: "text-sky-300 border-sky-400/30 bg-sky-500/15",
+                title: "Sipilu & SIMPADAM PRO — Election & Fire Dispatch Systems",
+                summary: "High-reliability government and public safety apps covering real-time election quick counts (Sipilu) and live fire department incident dispatch (SIMPADAM PRO).",
+                image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80",
+                fallback: "https://placehold.co/900x600/111827/818cf8?text=Civic+GIS+Real-Time",
+                problem: "Time-critical civic operations—election tabulation and emergency fire response—cannot tolerate stale location data, delayed alerts, or fragile sync.",
+                outcome: "Delivered live quick-count dashboards, GIS polling station locators, and photo+GPS public incident reporting with real-time station dispatch tracking.",
+                details: "Led mobile and fullstack architecture at MitraTech Indonesia using React Native, real-time WebSockets/push notifications, voter lookup APIs, and geospatial station proximity routing.",
+                tags: ["Real-Time", "GIS Locator", "WebSockets", "GovTech", "MitraTech"]
+            },
+            {
+                id: "gofeat-uncle",
+                pillars: ["swe"],
+                pillarLabel: "Enterprise Ops · Patra Badak Arun Solusi",
+                badgeColor: "text-indigo-300 border-indigo-400/30 bg-indigo-500/15",
+                title: "GO Feat & UNCLE — Field Project & Debt Management Suite",
+                summary: "Connected enterprise tools combining offline-first field task & expense approvals (GO Feat) with unbilled cycle tracking and invoicing (UNCLE).",
+                image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80",
+                fallback: "https://placehold.co/900x600/111827/818cf8?text=Enterprise+Finance+Ops",
+                problem: "Disconnected field progress reports and delayed manual billing created unbilled project cycles, slow expense approvals, and overdue receivable visibility gaps.",
+                outcome: "Unified mobile-first field progress/budget workflows with automated invoice generation, outstanding project debt dashboards, and payment reminder notifications.",
+                details: "Implemented offline-capable mobile data collection for field agents, multi-tier expense approval flows, and financial monitoring dashboards tailored for energy/engineering project operations.",
+                tags: ["TypeScript", "Offline-First", "Finance Ops", "Invoicing", "Enterprise"]
+            },
+            {
+                id: "telkom-ecosystem",
+                pillars: ["swe"],
+                pillarLabel: "Scale & CI/CD · Telkom Indonesia",
+                badgeColor: "text-sky-300 border-sky-400/30 bg-sky-500/15",
+                title: "Telkom Mobile Suite — Agree Mart, Sooltan Cashier & MyIndiHome",
+                summary: "Shipped and iterated on 5+ consumer, AgriTech marketplace, and POS apps—backed by automated Fastlane & GitHub Actions mobile release pipelines.",
+                image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80",
+                fallback: "https://placehold.co/900x600/111827/38bdf8?text=Telkom+Mobile+Suite",
+                problem: "Managing frequent feature releases across diverse verticals—farmer marketplaces, Bluetooth POS cashiers, and telco support—made manual builds slow and error-prone.",
+                outcome: "Delivered reliable direct-from-farmer commerce, Bluetooth thermal receipt printing, bill/quota tracking, and faster automated app releases via CI/CD.",
+                details: "Contributed across Telkom Indonesia's flagship mobile portfolio (Agree Mart, Sooltan Cashier, MyIndiHome, Bonum, Haioo, Palapa ONE) while establishing Fastlane, CodePush, and GitHub Actions pipelines.",
+                tags: ["React Native", "Fastlane CI/CD", "Bluetooth POS", "E-Commerce", "Telkom"]
+            },
+            {
+                id: "rinjani-overland",
+                pillars: ["field"],
+                pillarLabel: "Field Ops",
+                badgeColor: "text-amber-300 border-amber-400/30 bg-amber-500/15",
+                title: "Zero-Failure Outdoor Gear Maintenance & Rental Ops",
+                summary: "Standardized inspection, waterproofing, and rapid-turnaround maintenance system for 60+ pieces of expedition-grade camping equipment at Safa Outdoors.",
+                image: "https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=900&q=80",
+                fallback: "https://placehold.co/900x600/161c16/84cc16?text=Outdoor+Gear+Fleet",
+                problem: "Budget rental shops frequently hand out broken zippers, damp tents, or missing tent pegs—ruining trips once hikers are already at 2,500m elevation.",
+                outcome: "Built high repeat-customer trust through QR-serialized gear tagging in SewaCamp, mandatory post-trip drying/seam inspection, and spare-part repair kits in every pack.",
+                details: "Combines physical equipment discipline with QR/barcode logs inside SewaCamp so worn-out hardware is retired before it fails on a mountain.",
+                tags: ["Gear Fleet", "Quality Control", "Equipment Repair", "Safa Outdoors"]
+            },
+            {
+                id: "volcanic-aerial",
+                pillars: ["media"],
+                pillarLabel: "Media Prod",
+                badgeColor: "text-rose-300 border-rose-400/30 bg-rose-500/15",
+                title: "Field-Tested Outdoor Apparel & Gear Visual Series",
+                summary: "On-location editorial photography and product motion clips showcasing rain shells, packs, and camp stoves in actual mist and highland terrain.",
+                image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=80",
+                fallback: "https://placehold.co/900x600/191418/fbbf24?text=Outdoor+Product+Photography",
+                problem: "Local outdoor gear makers struggled to produce rugged mountain campaign assets affordably without sacrificing technical product clarity.",
+                outcome: "Produced a full seasonal catalog and short-form motion reels over a single weekend trip, pairing authentic trail utility with crisp commercial framing.",
+                details: "Handled location scouting, natural golden-hour lighting, macro detail shots of waterproof stitching, and consistent filmic color grading across photo and video deliverables.",
+                tags: ["Photography", "Videography", "Color Grading", "Outdoor Campaigns"]
+            },
+            {
+                id: "overland-visual-journal",
+                pillars: ["media", "field"],
+                pillarLabel: "Field + Media",
+                badgeColor: "text-rose-300 border-rose-400/30 bg-rose-500/15",
+                title: "Trans-Java Overland Roadtrip Visual Documentation",
+                summary: "Dual-role execution as lead overland driver and sole visual documentarian for a 1,400km coastal-to-highland private expedition.",
+                image: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=900&q=80",
+                fallback: "https://placehold.co/900x600/191418/fb7185?text=Overland+Documentary",
+                problem: "Private travelers wanted a stress-free roadtrip with professional candid memories—without feeling awkwardly followed by a commercial camera crew.",
+                outcome: "Delivered an unforgettable multi-day itinerary plus a polished private film archive that drove word-of-mouth referrals for subsequent holiday bookings.",
+                details: "Planned scenic sunrise stops directly into the driving timetable, captured rolling aerial highway shots safely during rest stops, and delivered curated photo galleries before clients landed home.",
+                tags: ["Overland Ops", "Drone Tracking", "Storytelling", "Fast Turnaround"]
+            }
+        ];
+
+        // Track active UI state
+        let currentMode = "swe";
+        let hasInitialized = false;
+        let lastMorphFrom = "field";
+        let activeModalProject = null;
+        let toastTimer = null;
+        let morphCleanupTimer = null;
+
+        const MODE_ORDER = { swe: 0, field: 1, media: 2 };
+        const MODE_HASH = { swe: "SWE", field: "FieldsOps", media: "Media" };
+        const HASH_ALIASES = {
+            swe: "swe",
+            field: "field",
+            fieldops: "field",
+            fieldsops: "field",
+            media: "media"
+        };
+
+        function resolveModeFromHash(rawHash) {
+            const normalized = (rawHash || "").replace(/^#/, "").trim().toLowerCase();
+            return HASH_ALIASES[normalized] || null;
+        }
+
+        /**
+         * Safely sets textContent on an element if it exists.
+         */
+        function setText(id, value) {
+            const el = document.getElementById(id);
+            if (el) el.textContent = value;
+            return el;
+        }
+
+        /**
+         * Safely switches the active portfolio shape/mode and triggers the
+         * undraggable slider wipe transition between the previous and new profile illustration.
+         * @param {string} mode - 'swe' | 'field' | 'media'
+         */
+        function setMode(mode, syncHash = true) {
+            try {
+                if (!MODE_CONFIG[mode]) return;
+                if (hasInitialized && mode === currentMode) return;
+
+                const previousMode = hasInitialized ? currentMode : null;
+                if (previousMode) lastMorphFrom = previousMode;
+
+                currentMode = mode;
+                hasInitialized = true;
+
+                // Update root body attribute to trigger CSS theme variables & backdrop
+                document.body.setAttribute("data-mode", mode);
+                if (syncHash && previousMode && window.history && window.history.replaceState) {
+                    window.history.replaceState(null, "", "#" + MODE_HASH[mode]);
+                }
+
+                const cfg = MODE_CONFIG[mode];
+
+                // Update header & hero copy
+                setText("nav-subtitle", cfg.subtitle);
+                setText("hero-badge", cfg.badge);
+                setText("shape-label", cfg.shapeLabel);
+
+                // Subtle fade animation on hero text swap
+                const heroTitle = setText("hero-title", cfg.title);
+                const heroDesc = setText("hero-desc", cfg.desc);
+                retriggerFade(heroTitle);
+                retriggerFade(heroDesc);
+
+                setText("hero-primary-cta", cfg.primaryCta);
+                setText("hero-secondary-cta", cfg.secondaryCta);
+
+                // Update Work header
+                setText("work-eyebrow", cfg.workEyebrow);
+                setText("work-heading", cfg.workHeading);
+                setText("work-sub", cfg.workSub);
+
+                // Update Dossier & Toolkit section
+                setText("dossier-tag", cfg.dossierTag);
+                setText("dossier-title", cfg.dossierTitle);
+                setText("dossier-body", cfg.dossierBody);
+                setText("toolkit-title", cfg.toolkitTitle);
+                setText("toolkit-sub", cfg.toolkitSub);
+                setText("toolkit-badge", cfg.toolkitBadge);
+
+                // Update Bottom CTA
+                setText("cta-eyebrow", cfg.ctaEyebrow);
+                setText("cta-title", cfg.ctaTitle);
+                setText("cta-desc", cfg.ctaDesc);
+
+                // Sync Contact Modal dropdown default to active mode
+                const inquirySelect = document.getElementById("inquiry-type");
+                if (inquirySelect) inquirySelect.value = mode;
+
+                // Update active button styles in switcher
+                updateSwitcherButtons(mode);
+                updateSpikeHighlights(mode);
+
+                // Trigger Undraggable Slider Wipe Transition for Profile Illustration
+                transitionProfileIllustration(previousMode, mode);
+
+                // Render dynamic grids
+                renderMetrics(cfg.metrics);
+                renderProjects(mode);
+                renderDossierBullets(cfg.dossierBullets);
+                renderToolkit(cfg.toolkit);
+
+                // Show full CV Career Timeline & Education exclusively in SWE mode
+                const careerSection = document.getElementById("swe-career-section");
+                if (careerSection) {
+                    careerSection.classList.toggle("hidden", mode !== "swe");
+                }
+
+            } catch (err) {
+                console.error("Failed to switch portfolio mode:", err);
+                showToast("Unable to switch mode cleanly. Please refresh.");
+            }
+        }
+
+        /**
+         * Sweeps the undraggable slider divider across the profile viewport to reveal
+         * the newly selected shape's character illustration over the previous one.
+         * @param {string|null} fromMode - Outgoing shape key (null on initial load)
+         * @param {string} toMode - Incoming shape key
+         */
+        function transitionProfileIllustration(fromMode, toMode) {
+            const viewport = document.getElementById("undraggable-profile-slider");
+            const baseLayer = document.getElementById("slider-base-layer");
+            const topLayer = document.getElementById("slider-top-layer");
+            const divider = document.getElementById("slider-divider");
+            const toArt = PROFILE_ILLUSTRATIONS[toMode];
+
+            if (!viewport || !baseLayer || !topLayer || !divider || !toArt) return;
+
+            clearTimeout(morphCleanupTimer);
+            setText("profile-art-caption", toArt.caption);
+
+            // Initial load (no previous shape yet): show cleanly without wipe
+            if (!fromMode || fromMode === toMode || !PROFILE_ILLUSTRATIONS[fromMode]) {
+                viewport.classList.remove("is-animating");
+                baseLayer.innerHTML = toArt.svg;
+                topLayer.innerHTML = "";
+                viewport.style.setProperty("--split", "0%");
+                divider.style.opacity = "0";
+                setText("slider-status-pill", `Profile · ${toArt.shortLabel}`);
+                return;
+            }
+
+            const fromArt = PROFILE_ILLUSTRATIONS[fromMode];
+            const goingForward = MODE_ORDER[toMode] > MODE_ORDER[fromMode];
+
+            // 1. Disable transitions and place outgoing/incoming layers for directional wipe
+            viewport.classList.remove("is-animating");
+            setText("slider-status-pill", `${fromArt.shortLabel} → ${toArt.shortLabel}`);
+
+            let startSplit, endSplit;
+            if (goingForward) {
+                // Wipe right-to-left: old on top, new revealed underneath from the right
+                topLayer.innerHTML = fromArt.svg;
+                baseLayer.innerHTML = toArt.svg;
+                startSplit = "100%";
+                endSplit = "0%";
+            } else {
+                // Wipe left-to-right: new on top, sweeping in from the left over old
+                topLayer.innerHTML = toArt.svg;
+                baseLayer.innerHTML = fromArt.svg;
+                startSplit = "0%";
+                endSplit = "100%";
+            }
+
+            viewport.style.setProperty("--split", startSplit);
+            divider.style.opacity = "1";
+
+            // 2. Force reflow, then animate the undraggable slider sweep smoothly
+            void viewport.offsetWidth;
+            viewport.classList.add("is-animating");
+
+            requestAnimationFrame(() => {
+                viewport.style.setProperty("--split", endSplit);
+            });
+
+            // 3. Settle cleanly after the 850ms sweep completes
+            morphCleanupTimer = setTimeout(() => {
+                viewport.classList.remove("is-animating");
+                baseLayer.innerHTML = toArt.svg;
+                topLayer.innerHTML = "";
+                divider.style.opacity = "0";
+                setText("slider-status-pill", `Profile · ${toArt.shortLabel}`);
+            }, 900);
+        }
+
+        /**
+         * Replays the undraggable slider transition from the previous shape into the current shape.
+         */
+        function replayLastMorph() {
+            const fallbackOrder = { swe: "field", field: "swe", media: "field" };
+            const fromShape = (lastMorphFrom && lastMorphFrom !== currentMode)
+                ? lastMorphFrom
+                : fallbackOrder[currentMode];
+            transitionProfileIllustration(fromShape, currentMode);
+        }
+
+        /**
+         * Retriggers CSS fade-in animation cleanly.
+         */
+        function retriggerFade(el) {
+            if (!el) return;
+            el.classList.remove("fade-swap");
+            void el.offsetWidth; // Force reflow
+            el.classList.add("fade-swap");
+        }
+
+        /**
+         * Updates the segmented navigation switcher buttons to reflect active state.
+         */
+        function updateSwitcherButtons(activeMode) {
+            const buttons = document.querySelectorAll(".mode-btn");
+            buttons.forEach(btn => {
+                const isMatch = btn.getAttribute("data-switch") === activeMode;
+                if (isMatch) {
+                    btn.classList.add("bg-white/15", "text-white", "shadow-sm", "font-semibold");
+                    btn.classList.remove("text-slate-400", "hover:text-white");
+                } else {
+                    btn.classList.remove("bg-white/15", "text-white", "shadow-sm", "font-semibold");
+                    btn.classList.add("text-slate-400", "hover:text-white");
+                }
+            });
+        }
+
+        /**
+         * Highlights the corresponding vertical spike selector below the profile illustration.
+         */
+        function updateSpikeHighlights(activeMode) {
+            const spikes = {
+                swe: { el: document.getElementById("spike-swe"), activeClass: "border-sky-400/70 bg-sky-500/10 ring-1 ring-sky-400/40" },
+                field: { el: document.getElementById("spike-field"), activeClass: "border-amber-400/70 bg-amber-500/10 ring-1 ring-amber-400/40" },
+                media: { el: document.getElementById("spike-media"), activeClass: "border-rose-400/70 bg-rose-500/10 ring-1 ring-rose-400/40" }
+            };
+
+            Object.entries(spikes).forEach(([key, obj]) => {
+                if (!obj.el) return;
+                obj.el.className = "spike-card group text-left rounded-2xl p-2.5 sm:p-3 border transition-all flex flex-col justify-between cursor-pointer";
+                if (activeMode === key) {
+                    obj.el.classList.add(...obj.activeClass.split(" "), "scale-[1.02]");
+                } else {
+                    obj.el.classList.add("border-white/5", "bg-white/[0.02]", "opacity-65", "hover:opacity-100");
+                }
+            });
+        }
+
+        /**
+         * Renders the 4-column Proof Metrics strip.
+         */
+        function renderMetrics(metrics) {
+            const container = document.getElementById("metrics-grid");
+            if (!container) return;
+            container.innerHTML = metrics.map(m => `
+                <div class="surface-card rounded-2xl border border-white/10 p-5 fade-swap">
+                    <div class="text-2xl sm:text-3xl font-extrabold accent-text tracking-tight">${m.value}</div>
+                    <div class="text-sm font-semibold text-white mt-1">${m.label}</div>
+                    <div class="text-xs text-slate-400 font-mono mt-1">${m.note}</div>
+                </div>
+            `).join("");
+        }
+
+        /**
+         * Filters and renders project case study cards for the active mode.
+         */
+        function renderProjects(mode) {
+            const container = document.getElementById("projects-grid");
+            if (!container) return;
+            const filtered = PROJECTS.filter(p => p.pillars.includes(mode));
+
+            container.innerHTML = filtered.map(project => `
+                <article
+                    onclick="openProjectModal('${project.id}')"
+                    class="surface-card group rounded-3xl border border-white/10 hover:border-white/25 overflow-hidden flex flex-col justify-between cursor-pointer fade-swap hover:-translate-y-1"
+                >
+                    <div>
+                        <!-- Card Media -->
+                        <div class="relative h-48 overflow-hidden bg-slate-900">
+                            <img
+                                src="${project.image}"
+                                alt="${project.title}"
+                                loading="lazy"
+                                onerror="this.onerror=null;this.src='${project.fallback}';"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-85 group-hover:opacity-100"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                            <span class="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-lg border text-[11px] font-mono backdrop-blur-md ${project.badgeColor}">
+                                ${project.pillarLabel}
+                            </span>
+                        </div>
+
+                        <!-- Card Text -->
+                        <div class="p-6 space-y-3">
+                            <h3 class="text-lg font-bold text-white leading-snug group-hover:accent-text transition-colors">
+                                ${project.title}
+                            </h3>
+                            <p class="text-sm text-slate-300 leading-relaxed line-clamp-3">
+                                ${project.summary}
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Card Footer -->
+                    <div class="px-6 pb-6 pt-2 space-y-4">
+                        <div class="flex flex-wrap gap-1.5">
+                            ${project.tags.slice(0, 3).map(tag => `
+                                <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-mono text-slate-300">
+                                    ${tag}
+                                </span>
+                            `).join("")}
+                        </div>
+                        <div class="flex items-center justify-between pt-3 border-t border-white/10 text-xs font-medium accent-text">
+                            <span>Read Case Breakdown</span>
+                            <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </div>
+                    </div>
+                </article>
+            `).join("");
+        }
+
+        /**
+         * Renders verifiable bullet points in the Operating Dossier panel.
+         */
+        function renderDossierBullets(bullets) {
+            const container = document.getElementById("dossier-bullets");
+            if (!container) return;
+            container.innerHTML = bullets.map(text => `
+                <div class="flex items-start gap-2.5 text-sm text-slate-300 fade-swap">
+                    <span class="mt-1.5 w-1.5 h-1.5 rounded-full accent-bg shrink-0"></span>
+                    <span>${text}</span>
+                </div>
+            `).join("");
+        }
+
+        /**
+         * Renders grouped stack / equipment cards in the Toolkit panel.
+         */
+        function renderToolkit(groups) {
+            const container = document.getElementById("toolkit-groups");
+            if (!container) return;
+            container.innerHTML = groups.map(group => `
+                <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-4 space-y-3 fade-swap">
+                    <div class="text-xs font-mono uppercase tracking-wider accent-text font-semibold">
+                        ${group.title}
+                    </div>
+                    <ul class="space-y-2">
+                        ${group.items.map(item => `
+                            <li class="text-sm text-slate-200 flex items-center gap-2">
+                                <svg class="w-3.5 h-3.5 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                <span>${item}</span>
+                            </li>
+                        `).join("")}
+                    </ul>
+                </div>
+            `).join("");
+        }
+
+        /**
+         * Opens the Project Detail modal for a given project ID.
+         */
+        function openProjectModal(projectId) {
+            try {
+                const project = PROJECTS.find(p => p.id === projectId);
+                if (!project) return;
+                activeModalProject = project;
+
+                const imgEl = document.getElementById("modal-img");
+                if (imgEl) {
+                    imgEl.src = project.image;
+                    imgEl.alt = project.title;
+                    imgEl.onerror = function() {
+                        this.onerror = null;
+                        this.src = project.fallback;
+                    };
+                }
+
+                setText("modal-pillar", project.pillarLabel);
+                setText("modal-title", project.title);
+                setText("modal-problem", project.problem);
+                setText("modal-outcome", project.outcome);
+                setText("modal-details", project.details);
+
+                const tagsEl = document.getElementById("modal-tags");
+                if (tagsEl) {
+                    tagsEl.innerHTML = project.tags.map(tag => `
+                        <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs font-mono text-slate-300">
+                            ${tag}
+                        </span>
+                    `).join("");
+                }
+
+                const modal = document.getElementById("project-modal");
+                if (modal) {
+                    modal.classList.remove("hidden");
+                    modal.classList.add("flex");
+                    document.body.style.overflow = "hidden";
+                }
+            } catch (err) {
+                console.error("Error opening project modal:", err);
+            }
+        }
+
+        function closeProjectModal() {
+            const modal = document.getElementById("project-modal");
+            if (!modal) return;
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+            document.body.style.overflow = "";
+        }
+
+        /**
+         * Bridges a project modal straight into a pre-filled inquiry dialog.
+         */
+        function inquireAboutCurrentProject() {
+            const title = activeModalProject ? activeModalProject.title : "";
+            closeProjectModal();
+            openContactModal();
+            if (title) {
+                const msgField = document.getElementById("sender-message");
+                if (msgField) {
+                    msgField.value = `Hi, I'd like to discuss your work on "${title}". `;
+                    msgField.focus();
+                }
+            }
+        }
+
+        /**
+         * Contact Modal controls.
+         */
+        function openContactModal() {
+            const modal = document.getElementById("contact-modal");
+            if (!modal) return;
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeContactModal() {
+            const modal = document.getElementById("contact-modal");
+            if (!modal) return;
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+            document.body.style.overflow = "";
+        }
+
+        /**
+         * Handles contact form submission gracefully without alert().
+         */
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            try {
+                const nameEl = document.getElementById("sender-name");
+                const pillarEl = document.getElementById("inquiry-type");
+                const formEl = document.getElementById("contact-form");
+
+                const name = nameEl ? nameEl.value.trim() : "";
+                const pillar = pillarEl ? pillarEl.value : currentMode;
+                const pillarNames = {
+                    swe: "Frontend SWE",
+                    field: "Field & Travel Ops",
+                    media: "Media Production",
+                    multi: "Cross-Domain"
+                };
+
+                closeContactModal();
+                if (formEl) formEl.reset();
+                if (pillarEl) pillarEl.value = currentMode;
+                showToast(`Thanks ${name || "there"}! Your ${pillarNames[pillar] || "project"} inquiry has been drafted.`);
+            } catch (err) {
+                console.error("Contact form error:", err);
+                showToast("Could not send inquiry. Please copy the email directly.");
+            }
+        }
+
+        /**
+         * Copies contact email to clipboard using document.execCommand('copy') for iFrame safety.
+         */
+        function copyEmail() {
+            try {
+                const tempInput = document.createElement("textarea");
+                tempInput.value = CONTACT_EMAIL;
+                tempInput.setAttribute("readonly", "");
+                tempInput.style.position = "fixed";
+                tempInput.style.opacity = "0";
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                tempInput.setSelectionRange(0, 99999);
+                const copied = document.execCommand("copy");
+                document.body.removeChild(tempInput);
+
+                if (copied) {
+                    showToast(`Copied ${CONTACT_EMAIL} to clipboard`);
+                } else {
+                    showToast(`Email: ${CONTACT_EMAIL}`);
+                }
+            } catch (err) {
+                console.error("Clipboard copy fallback triggered:", err);
+                showToast(`Email: ${CONTACT_EMAIL}`);
+            }
+        }
+
+        /**
+         * Displays a non-blocking custom toast notification.
+         */
+        function showToast(message) {
+            const toast = document.getElementById("toast-box");
+            const text = document.getElementById("toast-text");
+            if (!toast || !text) return;
+
+            text.textContent = message;
+            toast.classList.remove("translate-y-20", "opacity-0", "pointer-events-none");
+            toast.classList.add("translate-y-0", "opacity-100");
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add("translate-y-20", "opacity-0", "pointer-events-none");
+                toast.classList.remove("translate-y-0", "opacity-100");
+            }, 3400);
+        }
+
+        // Initialize portfolio & attach safe event listeners once DOM is ready
+        window.addEventListener("DOMContentLoaded", () => {
+            // Close modals on Escape key
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape") {
+                    closeProjectModal();
+                    closeContactModal();
+                }
+            });
+
+            // Safely bind backdrop-click close handlers
+            const projectModal = document.getElementById("project-modal");
+            if (projectModal) {
+                projectModal.addEventListener("click", (e) => {
+                    if (e.target.id === "project-modal") closeProjectModal();
+                });
+            }
+
+            const contactModal = document.getElementById("contact-modal");
+            if (contactModal) {
+                contactModal.addEventListener("click", (e) => {
+                    if (e.target.id === "contact-modal") closeContactModal();
+                });
+            }
+
+            // Support optional URL hash like #SWE, #FieldsOps, #Media (and aliases)
+            const initialMode = resolveModeFromHash(window.location.hash) || "swe";
+            setMode(initialMode, false);
+
+            window.addEventListener("hashchange", () => {
+                const nextMode = resolveModeFromHash(window.location.hash);
+                if (nextMode) setMode(nextMode, false);
+            });
+        });
+    </script>
+</body>
+</html>
